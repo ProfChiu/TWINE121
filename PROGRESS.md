@@ -1,5 +1,10 @@
 # Twine121 — Progress
 
+## 2026-12-19 (desktop launch crash fixed: damaged Electron install)
+- Accomplished: `Launch Twine121.command` crashed with "Library not loaded: libffmpeg.dylib". The symlinks inside `node_modules/electron/dist` had turned into empty folders, probably from a move or copy of the project. Replaced it with the checksum-verified v41.2.0 copy already in `~/Library/Caches/electron`; no app code changed.
+- Verified: Electron starts and loads a test window. Twine121 itself still needs a live launch.
+- Next: if this crash returns after moving or restoring the folder, repair Electron the same way (or delete `node_modules` and run `npm install`).
+
 ## 2026-12-19 (web version on hold, desktop focus, git cleaned up)
 - Accomplished: committed all work left over since 2026-08-16. Removed `dist/` and `electron-build/` (old web build, zip, August desktop files). Fixed two desktop problems the web work caused: the "only saved in the browser" banner would have shown in the desktop app, and the web build step no longer copied the app files into the desktop build. Updated the 4 outdated test suites and added one for the desktop check.
 - Decisions: the web version (TWINE121web) is on hold and the desktop version is the focus, per the professor. Web code stays in the repo, inactive on desktop; its rename/migration data-loss issues stay open. Restored `Launch Twine121.command`. `_Example/` and `assets/_UNUSED/` are git-ignored and stay on this Mac only.
