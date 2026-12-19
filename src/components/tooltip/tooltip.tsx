@@ -51,6 +51,14 @@ export const Tooltip: React.FC<TooltipProps> = props => {
 		}
 	}, [anchor, appearTimeout]);
 
+	// Don't try to appear after being unmounted, e.g. if clicking the button this
+	// belongs to removed it.
+
+	React.useEffect(
+		() => () => window.clearTimeout(appearTimeout),
+		[appearTimeout]
+	);
+
 	return (
 		<CSSTransition
 			classNames="fade-in-out"

@@ -65,3 +65,6 @@ export const PassageTagsDialog: React.FC<PassageTagsDialogProps> = props => {
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+PassageTagsDialog.displayName = 'PassageTagsDialog';

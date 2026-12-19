@@ -11,6 +11,9 @@ export function useViewCenter(
 	const {dialogs} = useDialogsContext();
 	const {prefs} = usePrefsContext();
 
+	// Floating dialogs don't take up space at the side of the screen.
+	const hasDocked = dialogs.some(dialog => !dialog.floating);
+
 	const getCenter = React.useCallback(() => {
 		if (!elementRef.current) {
 			throw new Error(
@@ -42,13 +45,13 @@ export function useViewCenter(
 				top: (top - height / story.zoom / 2) * story.zoom
 			};
 
-			if (dialogs.length > 0) {
+			if (hasDocked) {
 				scroll.left += prefs.dialogWidth / 2;
 			}
 
 			elementRef.current.scrollTo(scroll);
 		},
-		[dialogs.length, elementRef, prefs.dialogWidth, story.zoom]
+		[elementRef, hasDocked, prefs.dialogWidth, story.zoom]
 	);
 
 	return {getCenter, setCenter};

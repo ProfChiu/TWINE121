@@ -2,8 +2,10 @@ import * as React from 'react';
 import classNames from 'classnames';
 import {useTranslation} from 'react-i18next';
 import {
+	IconAppWindow,
 	IconChevronDown,
 	IconChevronUp,
+	IconLayoutSidebarRight,
 	IconMaximize,
 	IconMinimize,
 	IconX
@@ -18,6 +20,10 @@ export interface DialogCardProps {
 	className?: string;
 	collapsed: boolean;
 	fixedSize?: boolean;
+	/**
+	 * Is this in a floating window? Only used if `onChangeFloating` is set.
+	 */
+	floating?: boolean;
 	headerAction?: React.ReactNode;
 	headerLabel: string;
 	headerDisplayLabel?: React.ReactNode;
@@ -25,6 +31,11 @@ export interface DialogCardProps {
 	maximizable?: boolean;
 	maximized?: boolean;
 	onChangeCollapsed: (value: boolean) => void;
+	/**
+	 * Called when the user asks to float or dock the dialog. If omitted, the
+	 * dialog can't be moved.
+	 */
+	onChangeFloating?: (value: boolean) => void;
 	onChangeHighlighted: (value: boolean) => void;
 	onChangeMaximized: (value: boolean) => void;
 	onClose: (event?: React.KeyboardEvent | React.MouseEvent) => void;
@@ -36,6 +47,7 @@ export const DialogCard: React.FC<DialogCardProps> = props => {
 		className,
 		collapsed,
 		fixedSize,
+		floating,
 		headerAction,
 		headerDisplayLabel,
 		headerLabel,
@@ -43,6 +55,7 @@ export const DialogCard: React.FC<DialogCardProps> = props => {
 		maximizable,
 		maximized,
 		onChangeCollapsed,
+		onChangeFloating,
 		onChangeHighlighted,
 		onChangeMaximized,
 		onClose
@@ -68,7 +81,8 @@ export const DialogCard: React.FC<DialogCardProps> = props => {
 		collapsed,
 		highlighted,
 		'fixed-size': fixedSize,
-		maximized
+		maximized,
+		movable: !!onChangeFloating
 	});
 
 	function handleKeyDown(event: React.KeyboardEvent) {
@@ -93,6 +107,21 @@ export const DialogCard: React.FC<DialogCardProps> = props => {
 						<div className="dialog-card-header-action">{headerAction}</div>
 					)}
 					<div className="dialog-card-header-controls">
+						{onChangeFloating && !maximized && (
+							<IconButton
+								icon={
+									floating ? <IconLayoutSidebarRight /> : <IconAppWindow />
+								}
+								iconOnly
+								label={
+									floating
+										? t('components.dialogCard.dock')
+										: t('components.dialogCard.float')
+								}
+								onClick={() => onChangeFloating(!floating)}
+								tooltipPosition="bottom"
+							/>
+						)}
 						{maximizable && (
 							<IconButton
 								icon={maximized ? <IconMinimize /> : <IconMaximize />}

@@ -182,3 +182,6 @@ export const StorySearchDialog: React.FC<StorySearchDialogProps> = props => {
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+StorySearchDialog.displayName = 'StorySearchDialog';

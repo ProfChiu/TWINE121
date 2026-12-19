@@ -1,5 +1,12 @@
 # Twine121 — Progress
 
+## 2026-12-19 (usability branch: window management)
+- Accomplished: windows still open docked on the right, and can now be pulled out to float by dragging the title bar or with a button. Floating windows move, resize, come to the front when clicked, and dock again at the right edge. The docked column resizes by dragging its edge. Popping out a stack of passages takes only the front one, so passages can sit side by side. Tool windows reopen where they were left; passages always open docked.
+- Also fixed: an old error ("onBlur is not a function") when leaving the Story JavaScript or Stylesheet editor, and a tooltip warning.
+- Decisions: positions are saved per kind of window in a new `dialogLayouts` preference. Docked windows can't be reordered, and open passages aren't shown as tabs.
+- Verified: 278 test suites, tsc and eslint pass, plus 19 checks with a real mouse in a browser. Not yet tried in the desktop app.
+- Next: tag management.
+
 ## 2026-12-19 (usability branch: scope agreed)
 - Accomplished: merged the README cover image added on GitHub on 2026-12-12 and pushed `main` (2.1.0). `usability` starts from the same commit and is local only.
 - Decisions (the professor's choices): windows start docked and can be pulled out to float, then snapped back. Tags get a full manager (create, rename, recolor, merge, delete, usage counts), tagging many passages at once, filtering the map by tag, and visible tag chips in the passage editor. The visual upgrade keeps the current layout and changes colors and fonts, based on a reference image the professor will supply.

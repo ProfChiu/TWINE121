@@ -44,3 +44,6 @@ export const AppDonationDialog: React.FC<DialogComponentProps> = props => {
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+AppDonationDialog.displayName = 'AppDonationDialog';

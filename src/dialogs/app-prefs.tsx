@@ -61,7 +61,18 @@ export const AppPrefsDialog: React.FC<
 					options={[
 						{label: t('dialogs.appPrefs.dialogWidths.default'), value: '600'},
 						{label: t('dialogs.appPrefs.dialogWidths.wider'), value: '700'},
-						{label: t('dialogs.appPrefs.dialogWidths.widest'), value: '800'}
+						{label: t('dialogs.appPrefs.dialogWidths.widest'), value: '800'},
+						// The width can be anything if the user dragged the column's edge.
+						...([600, 700, 800].includes(prefs.dialogWidth)
+							? []
+							: [
+									{
+										label: t('dialogs.appPrefs.dialogWidths.custom', {
+											width: prefs.dialogWidth
+										}),
+										value: prefs.dialogWidth.toString()
+									}
+							  ])
 					]}
 					value={prefs.dialogWidth.toString()}
 				>
@@ -122,3 +133,6 @@ export const AppPrefsDialog: React.FC<
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+AppPrefsDialog.displayName = 'AppPrefsDialog';

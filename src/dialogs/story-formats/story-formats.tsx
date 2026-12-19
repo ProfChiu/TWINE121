@@ -119,3 +119,6 @@ export const StoryFormatsDialog: React.FC<StoryFormatsDialogProps> = props => {
 		</FormatLoader>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+StoryFormatsDialog.displayName = 'StoryFormatsDialog';

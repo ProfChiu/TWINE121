@@ -96,7 +96,9 @@ export const CodeArea: React.FC<CodeAreaProps> = props => {
 			{useCodeMirror ? (
 				<CodeMirror
 					{...otherProps}
-					onBlur={onBlur}
+					// CodeMirror calls this if the prop is present at all, even if it's
+					// undefined.
+					{...(onBlur && {onBlur})}
 					onBeforeChange={handleCodeMirrorBeforeChange}
 				/>
 			) : (

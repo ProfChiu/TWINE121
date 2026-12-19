@@ -1,5 +1,11 @@
 import {Color} from '../../util/color';
+import {Rect} from '../../util/geometry';
 import {StoryFormat} from '../story-formats';
+
+export interface DialogLayout extends Rect {
+	/** Was the dialog floating when it was last moved? */
+	floating: boolean;
+}
 
 export type PrefsAction =
 	| {type: 'init'; state: Partial<PrefsState>}
@@ -14,6 +20,7 @@ export type PrefsAction =
 				| {name: string; version: string}
 				| {name: string; version: string}[]
 				| Record<string, Color>
+				| Record<string, DialogLayout>
 				| Record<string, string>;
 	  }
 	| {type: 'repair'; allFormats: StoryFormat[]};
@@ -38,6 +45,11 @@ export interface PrefsState {
 	 * family (e.g. "serif").
 	 */
 	customGoogleFonts: Record<string, string>;
+	/**
+	 * Where the user last put each kind of floating dialog. Keys are the display
+	 * names of dialog components.
+	 */
+	dialogLayouts: Record<string, DialogLayout>;
 	/**
 	 * Width of side dialogs in pixels.
 	 */

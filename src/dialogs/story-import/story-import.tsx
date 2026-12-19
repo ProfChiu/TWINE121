@@ -70,3 +70,6 @@ export const StoryImportDialog: React.FC<StoryImportDialogProps> = props => {
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+StoryImportDialog.displayName = 'StoryImportDialog';

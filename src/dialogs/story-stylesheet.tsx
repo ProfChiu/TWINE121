@@ -63,3 +63,6 @@ export const StoryStylesheetDialog: React.FC<StoryStylesheetDialogProps> = props
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+StoryStylesheetDialog.displayName = 'StoryStylesheetDialog';

@@ -63,3 +63,6 @@ export const StoryJavaScriptDialog: React.FC<StoryJavaScriptDialogProps> = props
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+StoryJavaScriptDialog.displayName = 'StoryJavaScriptDialog';

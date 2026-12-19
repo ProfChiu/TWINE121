@@ -1,0 +1,135 @@
+@import '../../styles/colors.css';
+@import '../../styles/metrics.css';
+
+/*
+Docked windows don't have a box of their own, so that the dialog inside lays out
+as if it were directly inside the docked column. This lets a dialog move between
+docked, floating, and maximized without being remounted.
+*/
+
+.dialog-window.docked {
+	display: contents;
+}
+
+.dialog-window.docked.pop-enter-active > * {
+	animation: pop-in 0.2s;
+}
+
+.dialog-window.docked.pop-exit-active > * {
+	animation: reverse pop-in 0.2s forwards;
+}
+
+.dialog-window.floating {
+	position: absolute;
+}
+
+.dialog-window.floating:not(.collapsed) .passage-edit-stack {
+	height: 100%;
+}
+
+.dialog-window:not(.maximized) .dialog-card.movable:not(.background) > .card > h2 {
+	cursor: move;
+	user-select: none;
+}
+
+.dialog-window-ghost,
+.dialog-dock-hint {
+	background: var(--light-blue-translucent);
+	border: 2px dashed var(--blue);
+	border-radius: var(--corner-round);
+	position: absolute;
+	z-index: 10000;
+}
+
+.dialog-dock-hint {
+	bottom: 0;
+	right: 0;
+	top: 0;
+}
+
+.dialog-window-resizer {
+	pointer-events: auto;
+	position: absolute;
+	touch-action: none;
+}
+
+.dialog-window-resizer.n,
+.dialog-window-resizer.s {
+	cursor: ns-resize;
+	height: 8px;
+	left: 8px;
+	right: 8px;
+}
+
+.dialog-window-resizer.e,
+.dialog-window-resizer.w {
+	bottom: 8px;
+	cursor: ew-resize;
+	top: 8px;
+	width: 8px;
+}
+
+.dialog-window-resizer.n {
+	top: -4px;
+}
+
+.dialog-window-resizer.s {
+	bottom: -4px;
+}
+
+.dialog-window-resizer.e {
+	right: -4px;
+}
+
+.dialog-window-resizer.w {
+	left: -4px;
+}
+
+.dialog-window-resizer.ne,
+.dialog-window-resizer.nw,
+.dialog-window-resizer.se,
+.dialog-window-resizer.sw {
+	height: 14px;
+	width: 14px;
+}
+
+.dialog-window-resizer.ne {
+	cursor: nesw-resize;
+	right: -4px;
+	top: -4px;
+}
+
+.dialog-window-resizer.nw {
+	cursor: nwse-resize;
+	left: -4px;
+	top: -4px;
+}
+
+.dialog-window-resizer.se {
+	bottom: -4px;
+	cursor: nwse-resize;
+	right: -4px;
+}
+
+.dialog-window-resizer.sw {
+	bottom: -4px;
+	cursor: nesw-resize;
+	left: -4px;
+}
+
+.dialog-dock-resizer {
+	border-radius: var(--corner-round);
+	bottom: 0;
+	cursor: ew-resize;
+	pointer-events: auto;
+	position: absolute;
+	top: 0;
+	touch-action: none;
+	width: 8px;
+}
+
+.dialog-dock-resizer:hover,
+.dialog-dock-resizer:focus {
+	background: var(--blue);
+	outline: none;
+}

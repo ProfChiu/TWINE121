@@ -164,3 +164,6 @@ export const PassageEditStack: React.FC<PassageEditStackProps> = props => {
 
 	return <InnerPassageEditStack {...props} />;
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+PassageEditStack.displayName = 'PassageEditStack';

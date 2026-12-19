@@ -229,3 +229,6 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+StoryAssetsDialog.displayName = 'StoryAssetsDialog';

@@ -556,3 +556,6 @@ export const LayoutDesignerDialog: React.FC<
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+LayoutDesignerDialog.displayName = 'LayoutDesignerDialog';

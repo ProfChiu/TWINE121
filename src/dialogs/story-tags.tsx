@@ -54,3 +54,6 @@ export const StoryTagsDialog: React.FC<StoryTagsDialogProps> = props => {
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+StoryTagsDialog.displayName = 'StoryTagsDialog';

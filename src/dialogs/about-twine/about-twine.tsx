@@ -64,3 +64,6 @@ export const AboutTwineDialog: React.FC<DialogComponentProps> = props => {
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+AboutTwineDialog.displayName = 'AboutTwineDialog';

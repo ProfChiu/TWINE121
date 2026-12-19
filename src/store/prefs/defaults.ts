@@ -5,6 +5,7 @@ export const defaults = (): PrefsState => ({
 	codeEditorFontFamily: 'var(--font-monospaced)',
 	codeEditorFontScale: 1,
 	customGoogleFonts: {},
+	dialogLayouts: {},
 	dialogWidth: 600,
 	disabledStoryFormatEditorExtensions: [],
 	donateShown: false,

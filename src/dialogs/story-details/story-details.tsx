@@ -80,3 +80,6 @@ export const StoryDetailsDialog: React.FC<StoryDetailsDialogProps> = props => {
 		</DialogCard>
 	);
 };
+
+// Identifies this dialog in the dialogLayouts preference.
+StoryDetailsDialog.displayName = 'StoryDetailsDialog';
