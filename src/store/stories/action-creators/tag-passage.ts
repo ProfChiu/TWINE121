@@ -34,7 +34,10 @@ export function addPassageTag(
 		// If this is the first time a tag is being added to this story, assign it a
 		// color.
 
-		if (!storyPassageTags(story).includes(tagName)) {
+		if (
+			!storyPassageTags(story).includes(tagName) &&
+			!story.tagColors[tagName]
+		) {
 			dispatch({
 				type: 'updateStory',
 				storyId: story.id,

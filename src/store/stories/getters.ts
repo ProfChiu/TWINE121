@@ -159,6 +159,28 @@ export function storyPassageTags(story: Story) {
 	).sort();
 }
 
+/**
+ * Returns all passage tags in a story and how many passages use each, sorted by
+ * name. This includes tags which have a color but aren't on any passage.
+ */
+export function storyPassageTagCounts(story: Story): Record<string, number> {
+	const counts = new Map<string, number>(
+		Object.keys(story.tagColors)
+			.filter(tag => story.tagColors[tag])
+			.map(tag => [tag, 0])
+	);
+
+	for (const {tags} of story.passages) {
+		for (const tag of tags ?? []) {
+			counts.set(tag, (counts.get(tag) ?? 0) + 1);
+		}
+	}
+
+	return Object.fromEntries(
+		Array.from(counts).sort(([a], [b]) => (a < b ? -1 : 1))
+	);
+}
+
 export function storyStats(story: Story) {
 	const links = story.passages.reduce<string[]>(
 		(links, passage) => [

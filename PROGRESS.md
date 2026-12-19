@@ -1,5 +1,12 @@
 # Twine121 — Progress
 
+## 2026-12-19 (usability branch: tag management)
+- Accomplished: Passage Tags is now a full manager (create, rename, recolor, merge, delete, passage counts). A Tags button on the Passage tab tags all selected passages at once. Filter by Tag fades passages without the tag, with a bar to select the matches or clear the filter. Passage editors show tags as chips, and existing tags can be added with one click.
+- Decisions: the filter isn't saved, so a story always opens with everything visible. Tags no passage uses are remembered by their color, so they can't be set to "No Color".
+- Verified: 280 test suites, tsc and eslint pass, plus 18 checks in a real browser. The desktop code compiles, but the new windows and tags haven't been tried in the desktop app.
+- Known limit: Screen Layout backgrounds refer to tags by name, so renaming, merging or deleting a tag doesn't update them.
+- Next: try both features in the desktop app; start colors and fonts when the professor's reference image arrives.
+
 ## 2026-12-19 (usability branch: window management)
 - Accomplished: windows still open docked on the right, and can now be pulled out to float by dragging the title bar or with a button. Floating windows move, resize, come to the front when clicked, and dock again at the right edge. The docked column resizes by dragging its edge. Popping out a stack of passages takes only the front one, so passages can sit side by side. Tool windows reopen where they were left; passages always open docked.
 - Also fixed: an old error ("onBlur is not a function") when leaving the Story JavaScript or Stylesheet editor, and a tooltip warning.

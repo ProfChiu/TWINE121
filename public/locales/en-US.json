@@ -159,7 +159,11 @@
 			"tagsWithCount_plural": "Tags ({{count}})"
 		},
 		"tagEditor": {
-			"alreadyExists": "A tag with this name already exists."
+			"alreadyExists": "A tag with this name already exists.",
+			"deletePrompt": "Delete the tag “{{name}}”? It will be removed from every passage. The passages will not be deleted.",
+			"merge": "Merge Into Another Tag",
+			"passageCount": "{{count}} Passage",
+			"passageCount_plural": "{{count}} Passages"
 		}
 	},
 	"dialogs": {
@@ -238,7 +242,7 @@
 			"sizeWide": "Wide"
 		},
 		"passageTags": {
-			"noTags": "No tags have been added to passages in this story.",
+			"noTags": "This story has no passage tags yet.",
 			"title": "Passage Tags"
 		},
 		"storyFormats": {
@@ -445,6 +449,11 @@
 				"snapToGrid": "Snap to Grid",
 				"startStoryHere": "Start Story Here",
 				"stylesheet": "Stylesheet",
+				"tagOnSome": "{{tag}} ({{count}} of {{total}})",
+				"tagOnSome_plural": "{{tag}} ({{count}} of {{total}})",
+				"tagPassages": "Tags",
+				"tagPassagesCount": "Tags ({{count}} Selected)",
+				"tagPassagesCount_plural": "Tags ({{count}} Selected)",
 				"testCurrent": "Current",
 				"testFromHere": "Test From Here",
 				"testFromStart": "From Start"
@@ -551,6 +560,9 @@
 		"addPassageImage": "Add Image",
 		"addTag": "Add Tag",
 		"changeTagColor": "Change Tag Color",
+		"createTag": "Create Tag",
+		"deleteTag": "Delete Tag",
+		"mergeTags": "Merge Tags",
 		"newPassage": "New Passage",
 		"deletePassage": "Delete Passage",
 		"deletePassages": "Delete Passages",
@@ -562,6 +574,13 @@
 		"replaceAllText": "Replace All"
 	},
 	"twine121": {
+		"tagFilter": {
+			"button": "Filter by Tag",
+			"clear": "Show All",
+			"select": "Select These",
+			"showAll": "Show All Passages",
+			"summary": "{{matching}} of {{total}} passages"
+		},
 		"startScreen": {
 			"title": "TWINE121",
 			"pillLabel": "A Teaching Fork of Twine",

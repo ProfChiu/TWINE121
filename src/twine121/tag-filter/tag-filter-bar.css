@@ -1,0 +1,20 @@
+@import '../../styles/colors.css';
+@import '../../styles/depth.css';
+@import '../../styles/metrics.css';
+
+.tag-filter-bar {
+	align-items: center;
+	background: var(--white);
+	border-radius: var(--corner-round);
+	bottom: var(--ui-gap);
+	box-shadow: var(--shadow-large);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--grid-size);
+	left: var(--ui-gap);
+	max-width: calc(100vw - 2 * var(--ui-gap));
+	padding: 0 var(--grid-size);
+	position: fixed;
+	/* Above the passage map and marquee selection. */
+	z-index: 4;
+}

@@ -7,17 +7,11 @@ import {ButtonBar} from '../../components/container/button-bar';
 import {MenuButton} from '../../components/control/menu-button';
 import {RenamePassageButton} from '../../components/passage/rename-passage-button';
 import {
-	addPassageTag,
 	Passage,
-	removePassageTag,
-	setTagColor,
 	Story,
-	storyPassageTags,
 	updatePassage
 } from '../../store/stories';
 import {useUndoableStoriesContext} from '../../store/undoable-stories';
-import {Color} from '../../util/color';
-import {TagCardButton} from '../../components/tag/tag-card-button';
 import {AddPassageImageButton} from '../../twine121/passage-images';
 import {AddPassageSoundButton} from '../../twine121/passage-sounds';
 
@@ -33,19 +27,6 @@ export const PassageToolbar: React.FC<PassageToolbarProps> = props => {
 	const {disabled, editor, passage, story, useCodeMirror} = props;
 	const {dispatch} = useUndoableStoriesContext();
 	const {t} = useTranslation();
-	const passageTags = storyPassageTags(story);
-
-	function handleAddTag(name: string) {
-		dispatch(addPassageTag(story, passage, name), t('undoChange.addTag'));
-	}
-
-	function handleChangeTagColor(name: string, color: Color) {
-		dispatch(setTagColor(story, name, color));
-	}
-
-	function handleRemoveTag(name: string) {
-		dispatch(removePassageTag(story, passage, name), t('undoChange.removeTag'));
-	}
 
 	function handleRename(name: string) {
 		// Don't create newly linked passages here because the update action will
@@ -69,15 +50,6 @@ export const PassageToolbar: React.FC<PassageToolbarProps> = props => {
 					watch={passage.text}
 				/>
 			)}
-			<TagCardButton
-				allTags={passageTags}
-				id={`passage-tag-input-${passage.id}`}
-				onAdd={handleAddTag}
-				onChangeColor={handleChangeTagColor}
-				onRemove={handleRemoveTag}
-				tagColors={story.tagColors}
-				tags={passage.tags}
-			/>
 			<MenuButton
 				disabled={disabled}
 				icon={<IconResize />}

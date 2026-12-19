@@ -8,6 +8,14 @@
 	user-select: none;
 }
 
+.passage-card.dimmed {
+	opacity: 0.25;
+}
+
+.tag-filtered .link-connectors {
+	opacity: 0.35;
+}
+
 .passage-card .selectable-card {
 	height: 100%;
 }

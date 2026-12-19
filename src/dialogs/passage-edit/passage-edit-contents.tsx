@@ -8,6 +8,7 @@ import {
 	useStoryFormatsContext
 } from '../../store/story-formats';
 import {useUndoableStoriesContext} from '../../store/undoable-stories';
+import {PassageTagRow} from './passage-tag-row';
 import {PassageText} from './passage-text';
 import {PassageToolbar} from './passage-toolbar';
 import {StoryFormatToolbar} from './story-format-toolbar';
@@ -98,6 +99,7 @@ export const PassageEditContents: React.FC<
 				story={story}
 				useCodeMirror={prefs.useCodeMirror}
 			/>
+			<PassageTagRow disabled={disabled} passage={passage} story={story} />
 			{prefs.useCodeMirror && storyFormatExtensionsEnabled && (
 				<StoryFormatToolbar
 					disabled={disabled}

@@ -20,6 +20,8 @@ export interface PassageMapProps {
 	startPassageId: string;
 	tagColors: Story['tagColors'];
 	tagDisplay: 'color' | 'name';
+	/** If set, passages without any of these tags are faded. */
+	tagFilter?: string[];
 	visibleZoom: number;
 	zoom: number;
 }
@@ -85,6 +87,7 @@ export const PassageMap: React.FC<PassageMapProps> = props => {
 		startPassageId,
 		tagColors,
 		tagDisplay,
+		tagFilter,
 		visibleZoom,
 		zoom
 	} = props;
@@ -202,7 +205,8 @@ export const PassageMap: React.FC<PassageMapProps> = props => {
 	return (
 		<div
 			className={classnames('passage-map', {
-				'compact-passage-cards': compactCards
+				'compact-passage-cards': compactCards,
+				'tag-filtered': !!tagFilter && tagFilter.length > 0
 			})}
 			ref={container}
 			style={style}
@@ -228,6 +232,7 @@ export const PassageMap: React.FC<PassageMapProps> = props => {
 				passages={passages}
 				tagColors={tagColors}
 				tagDisplay={tagDisplay}
+				tagFilter={tagFilter}
 			/>
 		</div>
 	);

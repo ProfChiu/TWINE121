@@ -32,9 +32,12 @@ export function renamePassageTag(
 
 		if (Object.keys(passageUpdates).length > 0) {
 			dispatch({type: 'updatePassages', passageUpdates, storyId: story.id});
+		}
 
-			// Move the tag color to the new one.
+		// Move the tag color to the new one. A tag might have a color even if no
+		// passages use it.
 
+		if (oldName in story.tagColors) {
 			const tagColors = {...story.tagColors};
 
 			delete tagColors[oldName];

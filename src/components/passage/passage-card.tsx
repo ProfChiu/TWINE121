@@ -17,6 +17,8 @@ import {
 } from '../../twine121/passage-images';
 
 export interface PassageCardProps {
+	/** Should the card be faded because it doesn't match a filter? */
+	dimmed?: boolean;
 	onEdit: (passage: Passage) => void;
 	onDeselect: (passage: Passage) => void;
 	onDragStart?: DraggableCoreProps['onStart'];
@@ -37,6 +39,7 @@ const excerptLength = 400;
 
 export const PassageCard: React.FC<PassageCardProps> = React.memo(props => {
 	const {
+		dimmed,
 		onAddImage,
 		onDeselect,
 		onDrag,
@@ -65,11 +68,12 @@ export const PassageCard: React.FC<PassageCardProps> = React.memo(props => {
 	const className = React.useMemo(
 		() =>
 			classNames('passage-card', {
+				dimmed,
 				empty: passageIsEmpty(passage),
 				selected: passage.selected,
 				[`tag-display-${tagDisplay}`]: true
 			}),
-		[passage, tagDisplay]
+		[dimmed, passage, tagDisplay]
 	);
 	const container = React.useRef<HTMLDivElement>(null);
 	const excerpt = React.useMemo(() => {

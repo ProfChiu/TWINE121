@@ -1,0 +1,9 @@
+@import '../../../../styles/metrics.css';
+
+.tag-passages-list {
+	display: flex;
+	flex-direction: column;
+	max-height: 300px;
+	overflow-y: auto;
+	padding-top: var(--grid-size);
+}

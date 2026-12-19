@@ -1,0 +1,11 @@
+.passage-tags-dialog .tag-name-form {
+	margin-bottom: var(--grid-size);
+}
+
+.passage-tags-dialog .card-content {
+	max-height: 60vh;
+}
+
+.passage-tags-dialog .tag-editor .tag-name {
+	min-width: 90px;
+}

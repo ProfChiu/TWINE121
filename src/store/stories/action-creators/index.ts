@@ -7,6 +7,7 @@ export * from './duplicate-story';
 export * from './find-replace';
 export * from './highlight-passages';
 export * from './import-stories';
+export * from './manage-passage-tags';
 export * from './move-passages';
 export * from './rename-passage-tag';
 export * from './rename-story-tag';

@@ -15,7 +15,9 @@ import {GoToPassageButton} from './go-to-passage-button';
 import {SelectAllPassagesButton} from './select-all-passages-button';
 import {DeselectAllPassagesButton} from './deselect-all-passages-button';
 import {StartAtPassageButton} from './start-at-passage-button';
+import {TagPassagesButton} from './tag-passages-button';
 import {TestPassageButton} from './test-passage-button';
+import {TagFilterButton} from '../../../../twine121/tag-filter';
 
 export interface PassageActionsProps {
 	getCenter: () => Point;
@@ -57,10 +59,12 @@ export const PassageActions: React.FC<PassageActionsProps> = props => {
 				passage={soloSelectedPassage}
 				story={story}
 			/>
+			<TagPassagesButton passages={selectedPassages} story={story} />
 			<DeletePassagesButton passages={selectedPassages} story={story} />
 			<TestPassageButton passage={soloSelectedPassage} story={story} />
 			<StartAtPassageButton passage={soloSelectedPassage} story={story} />
 			<GoToPassageButton onOpenFuzzyFinder={onOpenFuzzyFinder} />
+			<TagFilterButton story={story} />
 			<SelectAllPassagesButton story={story} />
 			<DeselectAllPassagesButton
 				story={story}

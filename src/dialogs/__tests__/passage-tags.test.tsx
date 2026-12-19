@@ -99,6 +99,7 @@ describe('<PassageTagsDialog>', () => {
 		const story = fakeStory(1);
 
 		story.passages[0].tags = [];
+		story.tagColors = {};
 		await renderComponent({storyId: story.id}, {stories: [story]});
 		expect(screen.getByText('dialogs.passageTags.noTags')).toBeInTheDocument();
 	});

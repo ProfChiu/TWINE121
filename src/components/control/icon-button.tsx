@@ -4,7 +4,7 @@ import './icon-button-link.css';
 import {Tooltip, TooltipProps} from '../tooltip';
 
 export interface IconButtonProps {
-	ariaChecked?: boolean;
+	ariaChecked?: boolean | 'mixed';
 	buttonType?: 'button' | 'submit';
 	disabled?: boolean;
 	/**

@@ -13,6 +13,11 @@ import {MarqueeablePassageMap} from './marqueeable-passage-map';
 import {PassageFuzzyFinder} from './passage-fuzzy-finder';
 import {StoryEditToolbar} from './toolbar';
 import {useAddPassageImage} from '../../twine121/passage-images';
+import {
+	TagFilterBar,
+	TagFilterContextProvider,
+	useTagFilter
+} from '../../twine121/tag-filter';
 import {useInitialPassageCreation} from './use-initial-passage-creation';
 import {usePassageChangeHandlers} from './use-passage-change-handlers';
 import {useViewCenter} from './use-view-center';
@@ -37,6 +42,8 @@ export const InnerStoryEditRoute: React.FC = () => {
 	} = usePassageChangeHandlers(story);
 	const visibleZoom = useZoomTransition(story.zoom, mainContent.current);
 	const {addImage, available: addImageAvailable} = useAddPassageImage(story);
+
+	const {filter: tagFilter} = useTagFilter(story);
 
 	useZoomShortcuts(story);
 	useInitialPassageCreation(story, getCenter);
@@ -64,6 +71,7 @@ export const InnerStoryEditRoute: React.FC = () => {
 					startPassageId={story.startPassage}
 					tagColors={story.tagColors}
 					tagDisplay={prefs.passageTagDisplay}
+					tagFilter={tagFilter}
 					visibleZoom={visibleZoom}
 					zoom={story.zoom}
 				/>
@@ -75,6 +83,7 @@ export const InnerStoryEditRoute: React.FC = () => {
 					story={story}
 				/>
 			</MainContent>
+			<TagFilterBar story={story} />
 		</div>
 	);
 };
@@ -84,8 +93,10 @@ export const InnerStoryEditRoute: React.FC = () => {
 
 export const StoryEditRoute: React.FC = () => (
 	<UndoableStoriesContextProvider>
-		<DialogsContextProvider>
-			<InnerStoryEditRoute />
-		</DialogsContextProvider>
+		<TagFilterContextProvider>
+			<DialogsContextProvider>
+				<InnerStoryEditRoute />
+			</DialogsContextProvider>
+		</TagFilterContextProvider>
 	</UndoableStoriesContextProvider>
 );
