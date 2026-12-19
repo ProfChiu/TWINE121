@@ -1,5 +1,12 @@
 # Twine121 — Progress
 
+## 2026-12-19 (usability branch: Images & Sounds usage and Add to Passage)
+- Accomplished: each image and sound lists where it's used (passages, Screen Layout, Story Stylesheet, Story JavaScript). Clicking a passage name opens it and finds it on the map, and deleting a file in use says where it will stop working. "Insert" and "Insert as Anchor" are now one "Add to Passage" button that adds at the cursor of the passage used last, or "Copy Code" if none is open.
+- Decisions: "Anchor" wording is gone: the Screen Layout slider is "Space Below Images" and the Add Image option is "Above Text". Unused files say "No use found" because paths built by code can't be detected; nothing is deleted automatically.
+- Fixed along the way: code for files with #, ?, % or quotes in their names now loads in the story.
+- Verified: tsc, eslint and all 283 test suites pass (2 new tests were corrected after the full run and rerun with the twine121 suites), plus 11 checks in an isolated copy of the desktop app.
+- Next: professor tries it in the desktop app; colors and fonts when the reference image arrives.
+
 ## 2026-12-19 (usability branch: adjustment windows, left dock, asset previews)
 - Accomplished: every window except passage editors now opens floating in the middle of the screen, offset so title bars stay visible. Windows can dock on the left or right (buttons, or drag to that edge), and the map moves over so a left dock never hides passages. Images & Sounds shows image previews (click to enlarge) and plays sounds.
 - Decisions: adjustment windows always reopen centered and floating, remembering only their size (professor: they are opened briefly, then closed). All docked windows share one side, which is remembered.

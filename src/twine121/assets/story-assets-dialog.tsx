@@ -1,7 +1,7 @@
 import {
-	IconAnchor,
 	IconCheck,
 	IconCopy,
+	IconFilePlus,
 	IconFolder,
 	IconTrash,
 	IconUpload
@@ -14,12 +14,30 @@ import {CardContent} from '../../components/container/card';
 import {ButtonBar} from '../../components/container/button-bar';
 import {ConfirmButton} from '../../components/control/confirm-button';
 import {IconButton} from '../../components/control/icon-button';
-import {DialogComponentProps} from '../../dialogs';
-import {storyWithId, useStoriesContext} from '../../store/stories';
+import {
+	addPassageEditors,
+	DialogComponentProps,
+	useDialogsContext
+} from '../../dialogs';
+import {
+	Passage,
+	selectPassage,
+	storyWithId,
+	updatePassage,
+	useStoriesContext
+} from '../../store/stories';
+import {useUndoableStoriesContext} from '../../store/undoable-stories';
 import {StoryAsset} from '../../electron/main-process/story-assets.types';
 import {isElectronRenderer} from '../../util/is-electron';
 import {isChapbookFormat} from '../format';
+import {
+	useActivePassageEditor,
+	usePassageFocusActions
+} from '../passage-focus';
 import {ImagePreview, SoundPreview} from './asset-preview';
+import {AssetUsageList} from './asset-usage';
+import {assetSnippet} from './snippets';
+import {AssetUsage, findAssetUsage} from './usage';
 import {useStoryAssets} from './use-story-assets';
 import {checkAssetReferences} from './validate';
 import './story-assets-dialog.css';
@@ -28,45 +46,21 @@ export interface StoryAssetsDialogProps extends DialogComponentProps {
 	storyId: string;
 }
 
-/**
- * Returns HTML markup that references an asset by its relative path. Uses
- * plain <img>/<audio> tags rather than a story-format-specific macro--both
- * Harlowe and Chapbook render passage text as HTML, so this works
- * identically in either format and matches what LearnTwine's own Sound &
- * Image chapter teaches, instead of risking a fabricated macro syntax.
- */
-function insertSnippetFor(asset: StoryAsset) {
-	return asset.kind === 'images'
-		? `<img src="${asset.relativePath}">`
-		: `<audio controls src="${asset.relativePath}"></audio>`;
-}
-
-/**
- * Returns markup for inserting an image as a per-passage "anchor image"--the
- * Layout Designer's Anchor Image Gap control styles any image tagged this
- * way. Harlowe uses the class="scene" convention LearnTwine Ch. 7 already
- * teaches; Chapbook has no equivalent CSS hook, so this uses Chapbook's own
- * verified {embed image:...} passage insert instead (Ch. 7's "Demo scene"
- * answer)--the Layout Designer's gap control has no effect there, which its
- * Chapbook note already says.
- */
-function anchorSnippetFor(asset: StoryAsset, chapbook: boolean) {
-	if (chapbook) {
-		const alt = asset.name.replace(/\.[^.]+$/, '');
-
-		return `{embed image: '${asset.relativePath}', alt: '${alt}'}`;
-	}
-
-	return `<img class="scene" src="${asset.relativePath}">`;
-}
-
 export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 	const {storyId, ...other} = props;
 	const {stories} = useStoriesContext();
 	const story = storyWithId(stories, storyId);
 	const {assets, deleteAsset, error, importAsset, loading, revealAsset} =
 		useStoryAssets(story);
-	const [copiedKey, setCopiedKey] = React.useState<string>();
+	const {dispatch: storiesDispatch} = useUndoableStoriesContext();
+	const {dispatch: dialogsDispatch} = useDialogsContext();
+	const {centerPassage} = usePassageFocusActions();
+	const activeEditor = useActivePassageEditor();
+	const targetPassage = story.passages.find(
+		({id}) => id === activeEditor?.passageId
+	);
+	const [feedbackPath, setFeedbackPath] = React.useState<string>();
+	const feedbackTimeout = React.useRef<number>();
 	const [enlargedName, setEnlargedName] = React.useState<string>();
 	const [version, setVersion] = React.useState(() => Date.now());
 	const {t} = useTranslation();
@@ -75,11 +69,84 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 		() => checkAssetReferences(story, assets),
 		[story, assets]
 	);
+	const usage = React.useMemo(() => {
+		const result: Record<string, AssetUsage> = {};
 
-	async function copySnippet(key: string, snippet: string) {
-		await navigator.clipboard.writeText(snippet);
-		setCopiedKey(key);
-		window.setTimeout(() => setCopiedKey(undefined), 1500);
+		for (const asset of assets) {
+			result[asset.relativePath] = findAssetUsage(story, asset);
+		}
+
+		return result;
+	}, [story, assets]);
+
+	React.useEffect(() => () => window.clearTimeout(feedbackTimeout.current), []);
+
+	function showFeedback(asset: StoryAsset) {
+		window.clearTimeout(feedbackTimeout.current);
+		setFeedbackPath(asset.relativePath);
+		feedbackTimeout.current = window.setTimeout(
+			() => setFeedbackPath(undefined),
+			1500
+		);
+	}
+
+	async function handleAdd(asset: StoryAsset) {
+		const snippet = assetSnippet(asset, chapbook);
+
+		if (!targetPassage) {
+			await navigator.clipboard.writeText(snippet);
+		} else if (activeEditor?.editor) {
+			// The editor saves this change, the same as if the user had typed it.
+
+			activeEditor.editor.replaceSelection(`${snippet}\n`);
+		} else {
+			storiesDispatch(
+				updatePassage(story, targetPassage, {
+					text: targetPassage.text
+						? `${targetPassage.text}\n${snippet}`
+						: snippet
+				}),
+				t('undoChange.addToPassage')
+			);
+		}
+
+		showFeedback(asset);
+	}
+
+	function handleShowPassage(passage: Passage) {
+		storiesDispatch(selectPassage(story, passage, true));
+		dialogsDispatch(addPassageEditors(story.id, [passage.id]));
+
+		// Wait for the editor to open, since it changes how much of the map is
+		// visible.
+
+		window.setTimeout(() => centerPassage(passage));
+	}
+
+	function deletePrompt({name}: StoryAsset, {passages, places}: AssetUsage) {
+		const names = [
+			...passages.map(passage => passage.name),
+			...places.map(place => t(`dialogs.storyAssets.places.${place}`))
+		];
+
+		if (names.length === 0) {
+			return t('dialogs.storyAssets.deletePrompt', {name});
+		}
+
+		const shown = names.slice(0, 3);
+
+		if (names.length > shown.length) {
+			shown.push(
+				t('dialogs.storyAssets.usedInMore', {
+					count: names.length - shown.length
+				})
+			);
+		}
+
+		return t('dialogs.storyAssets.deleteUsedPrompt', {
+			name,
+			places: shown.join(', ')
+		});
 	}
 
 	async function handleImport(kind: 'images' | 'sounds') {
@@ -88,17 +155,6 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 		// An import can replace a file that's already being previewed.
 
 		setVersion(Date.now());
-	}
-
-	function handleInsert(asset: StoryAsset) {
-		return copySnippet(`${asset.name}:insert`, insertSnippetFor(asset));
-	}
-
-	function handleInsertAnchor(asset: StoryAsset) {
-		return copySnippet(
-			`${asset.name}:anchor`,
-			anchorSnippetFor(asset, chapbook)
-		);
 	}
 
 	function renderAssetGroup(kind: 'images' | 'sounds') {
@@ -151,39 +207,34 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 								{kind === 'sounds' && (
 									<SoundPreview asset={asset} version={version} />
 								)}
+								<AssetUsageList
+									onShowPassage={handleShowPassage}
+									usage={usage[asset.relativePath]}
+								/>
 								<ButtonBar>
 									<IconButton
 										icon={
-											copiedKey === `${asset.name}:insert` ? (
+											feedbackPath === asset.relativePath ? (
 												<IconCheck />
+											) : targetPassage ? (
+												<IconFilePlus />
 											) : (
 												<IconCopy />
 											)
 										}
 										label={t(
-											copiedKey === `${asset.name}:insert`
-												? 'dialogs.storyAssets.copied'
-												: 'dialogs.storyAssets.insert'
+											`dialogs.storyAssets.${
+												targetPassage
+													? feedbackPath === asset.relativePath
+														? 'added'
+														: 'addToPassage'
+													: feedbackPath === asset.relativePath
+													? 'copied'
+													: 'copyCode'
+											}`
 										)}
-										onClick={() => handleInsert(asset)}
+										onClick={() => handleAdd(asset)}
 									/>
-									{kind === 'images' && (
-										<IconButton
-											icon={
-												copiedKey === `${asset.name}:anchor` ? (
-													<IconCheck />
-												) : (
-													<IconAnchor />
-												)
-											}
-											label={t(
-												copiedKey === `${asset.name}:anchor`
-													? 'dialogs.storyAssets.copied'
-													: 'dialogs.storyAssets.insertAnchor'
-											)}
-											onClick={() => handleInsertAnchor(asset)}
-										/>
-									)}
 									{isElectronRenderer() && (
 										<IconButton
 											icon={<IconFolder />}
@@ -200,9 +251,7 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 										iconOnly
 										label={t('dialogs.storyAssets.delete')}
 										onConfirm={() => deleteAsset(asset)}
-										prompt={t('dialogs.storyAssets.deletePrompt', {
-											name: asset.name
-										})}
+										prompt={deletePrompt(asset, usage[asset.relativePath])}
 									/>
 								</ButtonBar>
 							</li>
@@ -221,6 +270,13 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 			headerLabel={t('dialogs.storyAssets.title')}
 		>
 			<CardContent>
+				{assets.length > 0 && (
+					<p className="story-assets-target">
+						{targetPassage
+							? t('dialogs.storyAssets.addingTo', {name: targetPassage.name})
+							: t('dialogs.storyAssets.noOpenPassage')}
+					</p>
+				)}
 				{error && (
 					<p className="story-assets-error">
 						{t('dialogs.storyAssets.loadError', {message: error})}

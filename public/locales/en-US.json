@@ -100,7 +100,7 @@
 			"placeholderTouch": "Tap this passage, then choose Edit from the Passage tab to edit it."
 		},
 		"passageImageMenu": {
-			"anchor": "Add Image (Anchor)",
+			"anchor": "Add Image (Above Text)",
 			"floatLeft": "Add Image (Float Left)",
 			"floatRight": "Add Image (Float Right)",
 			"centered": "Add Image (Centered)"
@@ -214,7 +214,7 @@
 		},
 		"passageEdit": {
 			"addImage": "Add Image",
-			"addImageAnchor": "Anchor (Top)",
+			"addImageAnchor": "Above Text",
 			"addImageFloatLeft": "Float Left",
 			"addImageFloatRight": "Float Right",
 			"addImageCentered": "Centered",
@@ -294,8 +294,22 @@
 			"sounds": "Sounds",
 			"importImage": "Import Image",
 			"importSound": "Import Sound",
-			"insert": "Insert",
-			"insertAnchor": "Insert as Anchor",
+			"added": "Added!",
+			"addingTo": "Adding to the passage “{{name}}”.",
+			"addToPassage": "Add to Passage",
+			"copyCode": "Copy Code",
+			"deleteUsedPrompt": "“{{name}}” is used in: {{places}}. It will stop working there. Delete it anyway? This can't be undone.",
+			"noOpenPassage": "Open a passage to add images and sounds straight into it. Until then, you can copy their code.",
+			"noUseFound": "No use found",
+			"openPassage": "Open “{{name}}”",
+			"places": {
+				"javaScript": "Story JavaScript",
+				"layout": "Screen Layout",
+				"stylesheet": "Story Stylesheet"
+			},
+			"usedIn": "Used in:",
+			"usedInMore": "+{{count}} more",
+			"usedInMore_plural": "+{{count}} more",
 			"copied": "Copied!",
 			"reveal": "Reveal in Finder",
 			"delete": "Delete",
@@ -315,9 +329,9 @@
 			"title": "Screen Layout",
 			"presetLabel": "Preset",
 			"fontLabel": "Font",
-			"anchorImageGapLabel": "Anchor Image Gap",
-			"anchorImageGapNote": "Controls the space below any image inserted as an anchor from Images & Sounds — each passage can have its own.",
-			"anchorImagePlaceholder": "Anchor Image",
+			"anchorImageGapLabel": "Space Below Images",
+			"anchorImageGapNote": "Sets the space below images added with “Add to Passage” in Images & Sounds, or with “Above Text” in a passage.",
+			"anchorImagePlaceholder": "Image",
 			"addCustomFontOption": "+ Add custom Google Font…",
 			"customFontUrlLabel": "Google Fonts URL",
 			"customFontNameLabel": "Font Name",
@@ -563,6 +577,7 @@
 	"undoChange": {
 		"addPassageImage": "Add Image",
 		"addTag": "Add Tag",
+		"addToPassage": "Add to Passage",
 		"changeTagColor": "Change Tag Color",
 		"createTag": "Create Tag",
 		"deleteTag": "Delete Tag",

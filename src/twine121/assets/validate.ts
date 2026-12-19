@@ -64,7 +64,19 @@ function checkReference(
 
 	const [, kind, name] = match;
 
-	return assetsByKind[kind as StoryAssetKind].has(name) ? undefined : 'missing';
+	const names = assetsByKind[kind as StoryAssetKind];
+
+	if (names.has(name)) {
+		return undefined;
+	}
+
+	// The path may have escaped characters in it.
+
+	try {
+		return names.has(decodeURIComponent(name)) ? undefined : 'missing';
+	} catch {
+		return 'missing';
+	}
 }
 
 /**

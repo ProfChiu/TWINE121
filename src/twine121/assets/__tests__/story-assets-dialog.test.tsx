@@ -104,11 +104,11 @@ describe('<StoryAssetsDialog>', () => {
 			renderComponent();
 			await screen.findByText('cover.png');
 			fireEvent.click(
-				screen.getByRole('button', {name: 'dialogs.storyAssets.insert'})
+				screen.getByRole('button', {name: 'dialogs.storyAssets.copyCode'})
 			);
 			await waitFor(() =>
 				expect(window.navigator.clipboard.writeText).toHaveBeenCalledWith(
-					'<img src="images/cover.png">'
+					'<img class="scene" src="images/cover.png">'
 				)
 			);
 		});
@@ -155,7 +155,7 @@ describe('<StoryAssetsDialog>', () => {
 			renderComponent({stories: [story]});
 			await screen.findByText('cover.png');
 			fireEvent.click(
-				screen.getByRole('button', {name: 'dialogs.storyAssets.insertAnchor'})
+				screen.getByRole('button', {name: 'dialogs.storyAssets.copyCode'})
 			);
 			await waitFor(() =>
 				expect(window.navigator.clipboard.writeText).toHaveBeenCalledWith(
@@ -171,7 +171,7 @@ describe('<StoryAssetsDialog>', () => {
 			renderComponent({stories: [story]});
 			await screen.findByText('cover.png');
 			fireEvent.click(
-				screen.getByRole('button', {name: 'dialogs.storyAssets.insertAnchor'})
+				screen.getByRole('button', {name: 'dialogs.storyAssets.copyCode'})
 			);
 			await waitFor(() =>
 				expect(window.navigator.clipboard.writeText).toHaveBeenCalledWith(
@@ -199,17 +199,6 @@ describe('<StoryAssetsDialog>', () => {
 			).toBeInTheDocument();
 		});
 
-		it('keeps the plain Insert and Insert as Anchor feedback states independent', async () => {
-			renderComponent();
-			await screen.findByText('cover.png');
-			fireEvent.click(
-				screen.getByRole('button', {name: 'dialogs.storyAssets.insert'})
-			);
-			await screen.findByRole('button', {name: 'dialogs.storyAssets.copied'});
-			expect(
-				screen.getByRole('button', {name: 'dialogs.storyAssets.insertAnchor'})
-			).toBeInTheDocument();
-		});
 	});
 
 	describe('with an existing sound asset', () => {
@@ -246,15 +235,6 @@ describe('<StoryAssetsDialog>', () => {
 			pause.mockRestore();
 		});
 
-		it('does not offer Insert as Anchor for a sound', async () => {
-			renderComponent();
-			await screen.findByText('theme.mp3');
-			expect(
-				screen.queryByRole('button', {
-					name: 'dialogs.storyAssets.insertAnchor'
-				})
-			).not.toBeInTheDocument();
-		});
 	});
 
 	describe('when a passage references a missing asset', () => {

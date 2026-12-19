@@ -52,6 +52,38 @@
 	flex-wrap: wrap;
 }
 
+.story-assets-dialog .story-assets-target {
+	margin: 0 0 var(--grid-size);
+}
+
+.story-assets-dialog .asset-usage {
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 85%;
+	gap: 2px 8px;
+	margin: 0;
+	min-width: 0;
+}
+
+.story-assets-dialog .asset-usage button {
+	background: none;
+	border: none;
+	color: var(--dark-blue);
+	cursor: pointer;
+	font: inherit;
+	max-width: 100%;
+	overflow: hidden;
+	padding: 0;
+	text-decoration: underline;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.story-assets-dialog .sounds .asset-usage {
+	grid-column: 1 / -1;
+	order: 1;
+}
+
 .story-assets-dialog .sounds .story-assets-row {
 	align-items: center;
 	display: grid;

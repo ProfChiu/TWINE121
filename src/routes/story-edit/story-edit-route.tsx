@@ -14,6 +14,10 @@ import {PassageFuzzyFinder} from './passage-fuzzy-finder';
 import {StoryEditToolbar} from './toolbar';
 import {useAddPassageImage} from '../../twine121/passage-images';
 import {
+	PassageFocusContextProvider,
+	usePassageFocusActions
+} from '../../twine121/passage-focus';
+import {
 	TagFilterBar,
 	TagFilterContextProvider,
 	useTagFilter
@@ -33,6 +37,7 @@ export const InnerStoryEditRoute: React.FC = () => {
 	const [fuzzyFinderOpen, setFuzzyFinderOpen] = React.useState(false);
 	const mainContent = React.useRef<HTMLDivElement>(null);
 	const {getCenter, setCenter} = useViewCenter(story, mainContent);
+	const {setCenterRef} = usePassageFocusActions();
 	const {
 		handleDeselectPassage,
 		handleDragPassages,
@@ -44,6 +49,10 @@ export const InnerStoryEditRoute: React.FC = () => {
 	const {addImage, available: addImageAvailable} = useAddPassageImage(story);
 	const {left: leftInset} = useDock();
 	const {filter: tagFilter} = useTagFilter(story);
+
+	React.useEffect(() => {
+		setCenterRef.current = setCenter;
+	}, [setCenter, setCenterRef]);
 
 	useZoomShortcuts(story);
 	useInitialPassageCreation(story, getCenter);
@@ -99,9 +108,11 @@ export const InnerStoryEditRoute: React.FC = () => {
 export const StoryEditRoute: React.FC = () => (
 	<UndoableStoriesContextProvider>
 		<TagFilterContextProvider>
-			<DialogsContextProvider>
-				<InnerStoryEditRoute />
-			</DialogsContextProvider>
+			<PassageFocusContextProvider>
+				<DialogsContextProvider>
+					<InnerStoryEditRoute />
+				</DialogsContextProvider>
+			</PassageFocusContextProvider>
 		</TagFilterContextProvider>
 	</UndoableStoriesContextProvider>
 );

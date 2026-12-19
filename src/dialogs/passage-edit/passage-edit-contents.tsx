@@ -14,6 +14,7 @@ import {PassageToolbar} from './passage-toolbar';
 import {StoryFormatToolbar} from './story-format-toolbar';
 import './passage-edit-contents.css';
 import {usePrefsContext} from '../../store/prefs';
+import {useRegisterPassageEditor} from '../../twine121/passage-focus';
 
 export interface PassageEditContentsProps {
 	disabled?: boolean;
@@ -41,6 +42,7 @@ export const PassageEditContents: React.FC<
 		story.storyFormatVersion
 	);
 	const {t} = useTranslation();
+	const handleFocus = useRegisterPassageEditor(passageId, cmEditor, disabled);
 
 	React.useEffect(() => {
 		if (error) {
@@ -91,7 +93,11 @@ export const PassageEditContents: React.FC<
 	}
 
 	return (
-		<div className="passage-edit-contents" aria-hidden={disabled}>
+		<div
+			className="passage-edit-contents"
+			aria-hidden={disabled}
+			onFocusCapture={handleFocus}
+		>
 			<PassageToolbar
 				disabled={disabled}
 				editor={cmEditor}
