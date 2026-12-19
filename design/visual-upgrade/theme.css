@@ -1,0 +1,95 @@
+@font-face {
+	font-display: swap;
+	font-family: 'Barlow Condensed';
+	font-style: normal;
+	font-weight: 400;
+	src: url('../../src/fonts/barlow-condensed-latin-ext-400-normal.woff2') format('woff2');
+	unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Barlow Condensed';
+	font-style: normal;
+	font-weight: 500;
+	src: url('../../src/fonts/barlow-condensed-latin-ext-500-normal.woff2') format('woff2');
+	unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Barlow Condensed';
+	font-style: normal;
+	font-weight: 600;
+	src: url('../../src/fonts/barlow-condensed-latin-ext-600-normal.woff2') format('woff2');
+	unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Barlow Condensed';
+	font-style: normal;
+	font-weight: 400;
+	src: url('../../src/fonts/barlow-condensed-latin-400-normal.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Barlow Condensed';
+	font-style: normal;
+	font-weight: 500;
+	src: url('../../src/fonts/barlow-condensed-latin-500-normal.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Barlow Condensed';
+	font-style: normal;
+	font-weight: 600;
+	src: url('../../src/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+Colors for the interface itself. These are separate from the palette in
+src/styles/colors.css because --blue, --orange, and --green are also tag colors
+and code colors, which must not change with the interface.
+*/
+
+:root {
+	--font-condensed: 'Barlow Condensed', var(--font-system, sans-serif);
+
+	--ui-background: #f1efe6;
+	--ui-panel: #fbfaf5;
+	--ui-field: #ffffff;
+	--ui-border: #cfccbf;
+	--ui-text: #1b242c;
+	--ui-text-dim: #5b646b;
+	--ui-accent: #ee4a00; /* Fills and lines. */
+	--ui-accent-text: #b03600; /* Text and icons. */
+	--ui-on-accent: #121920;
+	--ui-accent-faint: rgba(253, 81, 6, 0.12);
+	--ui-glow: none;
+	--ui-map: #f1efe6;
+	--ui-card: #ffffff;
+	--ui-link-line: #8b9298;
+}
+
+[data-app-theme='dark'] {
+	--ui-background: #121920;
+	--ui-panel: #18212a;
+	--ui-field: #0d1318;
+	--ui-border: #343c42;
+	--ui-text: #f0eee0;
+	--ui-text-dim: #9aa5ad;
+	--ui-accent: #fd5106;
+	--ui-accent-text: #ff6a26;
+	--ui-on-accent: #121920;
+	--ui-accent-faint: rgba(253, 81, 6, 0.16);
+	--ui-glow: 0 0 14px rgba(253, 81, 6, 0.45);
+	--ui-map: #121920;
+	--ui-card: #1f2a34;
+	--ui-link-line: #6d7a84;
+}

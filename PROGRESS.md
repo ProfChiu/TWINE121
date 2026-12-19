@@ -1,5 +1,11 @@
 # Twine121 — Progress
 
+## 2026-12-19 (usability branch: visual upgrade planned)
+- Accomplished: turned the professor's command bar proposal into an approved direction, prepared the assets (Barlow Condensed fonts with license, dark and light colors, button styles, map grids, circuit art, "before" pictures), and wrote the execution plan. The app itself looks the same so far.
+- Decisions: dark theme becomes the default, with a matching light theme; orange only for active, selected, or main action; the small bar above a button means its window is open, in one color; Barlow Condensed for the interface but not for passage text or code.
+- Verified: text and line contrast in both themes; fonts load; the desktop test helper now lives in `design/visual-upgrade/desktop-check/` and passes.
+- Next: follow `design/visual-upgrade/PLAN.md`. Step 1 is a sample screen for the professor to approve before the app is restyled.
+
 ## 2026-12-19 (usability branch: JavaScript and Stylesheet windows)
 - Accomplished: both windows now have line numbers, collapse arrows, Collapse All / Expand All, Tidy Up, Find and Replace, matching and auto-closing brackets, and a plain-language message for the first mistake with its line number.
 - Decisions: code stays as real lines (professor's request), so the sound library is now added as its readable source instead of one 27,000-character line, and starts collapsed. It adds about 55 KB to stories that use Add Sound. Older stories switch over when Tidy Up is clicked or a sound is added. Tidy Up, Replace and Find leave the parts Twine121 manages alone.
