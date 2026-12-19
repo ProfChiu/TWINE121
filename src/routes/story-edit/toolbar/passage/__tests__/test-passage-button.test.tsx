@@ -7,10 +7,13 @@ import {
 	FakeStateProviderProps,
 	fakeStory
 } from '../../../../../test-util';
+import {useStoryLaunch} from '../../../../../store/use-story-launch';
 import {
 	TestPassageButton,
 	TestPassageButtonProps
 } from '../test-passage-button';
+
+jest.mock('../../../../../store/use-story-launch');
 
 const TestTestPassageButton: React.FC<
 	Partial<TestPassageButtonProps>
@@ -21,6 +24,13 @@ const TestTestPassageButton: React.FC<
 };
 
 describe('<TestPassageButton>', () => {
+	let testStory: jest.Mock;
+
+	beforeEach(() => {
+		testStory = jest.fn().mockResolvedValue(undefined);
+		(useStoryLaunch as jest.Mock).mockReturnValue({testStory});
+	});
+
 	function renderComponent(
 		props?: Partial<TestPassageButtonProps>,
 		contexts?: FakeStateProviderProps
@@ -40,17 +50,12 @@ describe('<TestPassageButton>', () => {
 	});
 
 	it('tests the story from the passage when clicked', () => {
-		const openSpy = jest
-			.spyOn(window, 'open')
-			.mockReturnValue(undefined as any);
 		const story = fakeStory();
 
 		renderComponent({passage: story.passages[0]}, {stories: [story]});
-		expect(openSpy).not.toHaveBeenCalled();
+		expect(testStory).not.toHaveBeenCalled();
 		fireEvent.click(screen.getByText('routes.storyEdit.toolbar.testFromHere'));
-		expect(openSpy.mock.calls).toEqual([
-			[`#/stories/${story.id}/test/${story.passages[0].id}`, '_blank']
-		]);
+		expect(testStory.mock.calls).toEqual([[story.id, story.passages[0].id]]);
 	});
 
 	it('is accessible', async () => {

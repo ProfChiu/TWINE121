@@ -1,7 +1,5 @@
 import {Editor} from 'codemirror';
 import * as React from 'react';
-import {isElectronRenderer} from '../../util/is-electron';
-import {TwineElectronWindow} from '../../electron/shared';
 import {StoryAsset} from '../../electron/main-process/story-assets.types';
 import {
 	Passage,
@@ -12,6 +10,7 @@ import {
 	useStoriesContext
 } from '../../store/stories';
 import {isChapbookFormat} from '../format';
+import {useAssetsBridge} from '../assets/use-assets-bridge';
 import {mergeSoundLibrary} from './install-sound-library';
 import {SoundAction, SoundOptions, soundName, soundSnippet} from './sound-snippet';
 
@@ -22,8 +21,10 @@ export interface AddSoundParams {
 }
 
 export interface UseAddPassageSoundProps {
-	/** False outside Electron, where there's no filesystem to import sounds
-	 * from--callers should hide the UI entirely rather than show a dead action. */
+	/** False when there's no filesystem to import sounds from--Electron
+	 * always has one; the browser build only does once a working folder is
+	 * connected. Callers should hide the UI entirely rather than show a dead
+	 * action. */
 	available: boolean;
 	/** Ensures the Howler-backed sound library is installed in the story's Story
 	 * JavaScript (idempotent) and inserts the play/stop trigger for the chosen
@@ -39,9 +40,7 @@ export interface UseAddPassageSoundProps {
 
 export function useAddPassageSound(story: Story): UseAddPassageSoundProps {
 	const {dispatch, stories} = useStoriesContext();
-	const twineElectron = isElectronRenderer()
-		? (window as TwineElectronWindow).twineElectron
-		: undefined;
+	const bridge = useAssetsBridge();
 
 	const addSound = React.useCallback(
 		(passage: Passage, params: AddSoundParams, editor?: Editor) => {
@@ -79,5 +78,5 @@ export function useAddPassageSound(story: Story): UseAddPassageSoundProps {
 		[dispatch, stories, story.id]
 	);
 
-	return {addSound, available: !!twineElectron};
+	return {addSound, available: bridge.available};
 }

@@ -121,7 +121,9 @@
 			"message": "The browser you are using will delete all stories after seven days of not visiting this web site."
 		},
 		"storageQuota": {
-			"freeSpace": "{{percent}}% space available"
+			"freeSpace": "{{percent}}% space available",
+			"chooseSaveFolder": "Locate Working Folder",
+			"disconnect": "Disconnect save folder"
 		},
 		"storyCard": {
 			"lastUpdated": "Last edited on {{date}}",

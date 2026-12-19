@@ -3,6 +3,7 @@ import * as React from 'react';
 import {useTranslation} from 'react-i18next';
 import {MainContent} from '../../components/container/main-content';
 import {SafariWarningCard} from '../../components/error';
+import {SaveFolderBanner} from '../../components/save-folder-banner/save-folder-banner';
 import {
 	AppDonationDialog,
 	DialogsContextProvider,
@@ -80,6 +81,7 @@ export const InnerStoryListRoute: React.FC = () => {
 						{count: visibleStories.length}
 					)}
 				>
+					<SaveFolderBanner />
 					<SafariWarningCard />
 					<div className="stories">
 						{stories.length === 0 ? (

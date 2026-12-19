@@ -2,6 +2,16 @@ import {usePublishing} from './use-publishing';
 import {isElectronRenderer} from '../util/is-electron';
 import {TwineElectronWindow} from '../electron/shared';
 import {storyWithId, useStoriesContext} from './stories';
+import {useFileSystemContext} from './persistence/file-system-access/file-system-context';
+import {embedLocalAssets} from './persistence/file-system-access/embed-assets';
+import {storyFolderName} from './persistence/file-system-access/story-folder-name';
+
+function openHtmlInNewTab(html: string) {
+	const blob = new Blob([html], {type: 'text/html'});
+	const url = URL.createObjectURL(blob);
+
+	window.open(url, '_blank');
+}
 
 export interface UseStoryLaunchProps {
 	playStory: (storyId: string) => Promise<void>;
@@ -16,6 +26,7 @@ export interface UseStoryLaunchProps {
 export function useStoryLaunch(): UseStoryLaunchProps {
 	const {proofStory, publishStory} = usePublishing();
 	const {stories} = useStoriesContext();
+	const {status: fsStatus} = useFileSystemContext();
 
 	if (isElectronRenderer()) {
 		const {twineElectron} = window as TwineElectronWindow;
@@ -51,20 +62,38 @@ export function useStoryLaunch(): UseStoryLaunchProps {
 		};
 	}
 
+	async function embedIfConnected(html: string, storyId: string) {
+		if (fsStatus !== 'active') return html;
+
+		const folder = storyFolderName(storyWithId(stories, storyId));
+
+		return embedLocalAssets(html, folder);
+	}
+
 	return {
 		playStory: async storyId => {
-			window.open(`#/stories/${storyId}/play`, '_blank');
+			const html = await embedIfConnected(
+				await publishStory(storyId),
+				storyId
+			);
+
+			openHtmlInNewTab(html);
 		},
 		proofStory: async storyId => {
-			window.open(`#/stories/${storyId}/proof`, '_blank');
+			const html = await embedIfConnected(await proofStory(storyId), storyId);
+
+			openHtmlInNewTab(html);
 		},
 		testStory: async (storyId, startPassageId) => {
-			window.open(
-				startPassageId
-					? `#/stories/${storyId}/test/${startPassageId}`
-					: `#/stories/${storyId}/test`,
-				'_blank'
+			const html = await embedIfConnected(
+				await publishStory(storyId, {
+					formatOptions: 'debug',
+					startId: startPassageId
+				}),
+				storyId
 			);
+
+			openHtmlInNewTab(html);
 		}
 	};
 }

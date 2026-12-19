@@ -4,4 +4,48 @@
 	align-items: center;
 	display: inline-flex;
 	height: var(--control-height);
+	gap: 4px;
+}
+
+.storage-quota-fs {
+	background: var(--color-bg-secondary, rgba(0, 128, 0, 0.1));
+	border-radius: 4px;
+	padding: 0 8px;
+	font-size: 0.85em;
+}
+
+.storage-quota-folder {
+	max-width: 150px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.storage-quota-disconnect {
+	background: none;
+	border: none;
+	cursor: pointer;
+	font-size: 1.1em;
+	line-height: 1;
+	opacity: 0.6;
+	padding: 0 2px;
+}
+
+.storage-quota-disconnect:hover {
+	opacity: 1;
+}
+
+.storage-quota-pick {
+	background: var(--color-accent, #2563eb);
+	border: none;
+	border-radius: 4px;
+	color: white;
+	cursor: pointer;
+	font-size: 0.85em;
+	padding: 4px 10px;
+	white-space: nowrap;
+}
+
+.storage-quota-pick:hover {
+	opacity: 0.9;
 }

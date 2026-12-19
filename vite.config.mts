@@ -9,7 +9,7 @@ import packageJson from './package.json';
 export default defineConfig({
 	base: './',
 	build: {
-		outDir: 'dist/web',
+		outDir: 'dist/TWINE121web',
 		target: browserslistToEsbuild(['>0.2%', 'not dead', 'not op_mini all'])
 	},
 	define: {
@@ -33,6 +33,10 @@ export default defineConfig({
 		react(),
 		VitePWA({
 			manifest: {
+				name: 'TWINE121web',
+				short_name: 'TWINE121',
+				description: 'A teaching fork of Twine for GAME 121',
+				theme_color: '#2563eb',
 				icons: [
 					{
 						src: './icons/pwa.png',

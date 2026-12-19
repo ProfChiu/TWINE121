@@ -35,40 +35,47 @@ describe('useStoryLaunch', () => {
 	});
 
 	describe('in a browser context', () => {
+		let createObjectURL: jest.Mock;
+
 		beforeEach(() => {
 			openSpy = jest.fn();
+			createObjectURL = jest.fn(() => 'blob:mock-url');
+			(URL as any).createObjectURL = createObjectURL;
 			isElectronRendererMock.mockReturnValue(false);
 			(window as any).open = openSpy;
 		});
 
-		it('opens a new browser window when playing a story', () => {
+		it('opens the story HTML in a new browser window when playing a story', async () => {
 			const {result} = renderHook(() => useStoryLaunch());
 
 			expect(openSpy).not.toBeCalled();
-			result.current.playStory('mock-story-id');
-			expect(openSpy.mock.calls).toEqual([
-				['#/stories/mock-story-id/play', '_blank']
-			]);
+			await result.current.playStory('mock-story-id');
+			expect(openSpy.mock.calls).toEqual([['blob:mock-url', '_blank']]);
+			expect(createObjectURL.mock.calls[0][0].size).toBe(
+				'mock-published-story-mock-story-id-undefined'.length
+			);
 		});
 
-		it('opens a new browser window when proofing a story', () => {
+		it('opens the story HTML in a new browser window when proofing a story', async () => {
 			const {result} = renderHook(() => useStoryLaunch());
 
 			expect(openSpy).not.toBeCalled();
-			result.current.proofStory('mock-story-id');
-			expect(openSpy.mock.calls).toEqual([
-				['#/stories/mock-story-id/proof', '_blank']
-			]);
+			await result.current.proofStory('mock-story-id');
+			expect(openSpy.mock.calls).toEqual([['blob:mock-url', '_blank']]);
+			expect(createObjectURL.mock.calls[0][0].size).toBe(
+				'mock-proofed-story-mock-story-id'.length
+			);
 		});
 
-		it('opens a new browser window when testing a story', () => {
+		it('opens the story HTML in a new browser window when testing a story', async () => {
 			const {result} = renderHook(() => useStoryLaunch());
 
 			expect(openSpy).not.toBeCalled();
-			result.current.testStory('mock-story-id');
-			expect(openSpy.mock.calls).toEqual([
-				['#/stories/mock-story-id/test', '_blank']
-			]);
+			await result.current.testStory('mock-story-id');
+			expect(openSpy.mock.calls).toEqual([['blob:mock-url', '_blank']]);
+			expect(createObjectURL.mock.calls[0][0].size).toBe(
+				'mock-published-story-mock-story-id-{"formatOptions":"debug"}'.length
+			);
 		});
 	});
 

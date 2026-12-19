@@ -1,12 +1,14 @@
 import * as React from 'react';
 import {LoadingCurtain} from '../components/loading-curtain';
 import {usePersistence} from './persistence/use-persistence';
+import {useFileSystemContext} from './persistence/file-system-access/file-system-context';
 import {usePrefsContext} from './prefs';
 import {useStoriesContext} from './stories';
 import {useStoryFormatsContext} from './story-formats';
 import {useStoriesRepair} from './use-stories-repair';
 
 export const StateLoader: React.FC = ({children}) => {
+	const {status: fsStatus} = useFileSystemContext();
 	const [initing, setIniting] = React.useState(false);
 	const [inited, setInited] = React.useState(false);
 	const [prefsRepaired, setPrefsRepaired] = React.useState(false);
@@ -27,7 +29,7 @@ export const StateLoader: React.FC = ({children}) => {
 
 	React.useEffect(() => {
 		async function run() {
-			if (!initing) {
+			if (!initing && fsStatus !== 'loading') {
 				const formatsState = await storyFormats.load();
 				const prefsState = await prefs.load();
 				const storiesState = await stories.load();
@@ -40,9 +42,12 @@ export const StateLoader: React.FC = ({children}) => {
 		}
 
 		run();
-		setIniting(true);
+		if (fsStatus !== 'loading') {
+			setIniting(true);
+		}
 	}, [
 		formatsDispatch,
+		fsStatus,
 		inited,
 		initing,
 		prefs,

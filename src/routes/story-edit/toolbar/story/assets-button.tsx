@@ -4,7 +4,7 @@ import {useTranslation} from 'react-i18next';
 import {IconButton} from '../../../../components/control/icon-button';
 import {useDialogsContext} from '../../../../dialogs';
 import {Story} from '../../../../store/stories';
-import {isElectronRenderer} from '../../../../util/is-electron';
+import {useAssetsBridge} from '../../../../twine121/assets/use-assets-bridge';
 import {StoryAssetsDialog} from '../../../../twine121/assets';
 
 export interface AssetsButtonProps {
@@ -12,16 +12,17 @@ export interface AssetsButtonProps {
 }
 
 /**
- * Opens the Twine121 images/sounds asset manager for a story. Only shown in
- * Electron--the dialog manages files on disk, which the browser build has no
- * access to.
+ * Opens the Twine121 images/sounds asset manager for a story. Shown in
+ * Electron always, and in the browser build once a working folder is
+ * connected--the dialog manages files on disk, which needs one or the other.
  */
 export const AssetsButton: React.FC<AssetsButtonProps> = props => {
 	const {story} = props;
 	const {dispatch} = useDialogsContext();
 	const {t} = useTranslation();
+	const {available} = useAssetsBridge();
 
-	if (!isElectronRenderer()) {
+	if (!available) {
 		return null;
 	}
 

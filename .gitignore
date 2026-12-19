@@ -10,3 +10,8 @@ docs/en/book/*
 /playwright-report/
 /playwright/.cache/
 .claude/
+_reference/
+_backup/
+# Local-only: sample stories with media, and source PSDs
+_Example/
+assets/_UNUSED/

@@ -4,7 +4,7 @@ import * as React from 'react';
 import {useTranslation} from 'react-i18next';
 import {IconButton} from '../../components/control/icon-button';
 import {Passage, Story} from '../../store/stories';
-import {isElectronRenderer} from '../../util/is-electron';
+import {useAssetsBridge} from '../assets/use-assets-bridge';
 import {SoundConsole, SoundConsolePosition} from './sound-console';
 
 export interface AddPassageSoundButtonProps {
@@ -16,11 +16,12 @@ export interface AddPassageSoundButtonProps {
 
 /**
  * Toolbar button that opens the Sound Console for the currently-open passage.
- * Sits next to AddPassageImageButton and, like it, is Electron-only (the console
- * imports/lists sound files from the story's folder). A normal button click
- * rather than a right-click menu, for the same hardware-reliability reason noted
- * on AddPassageImageButton; the console has the passage's live CodeMirror
- * instance, so triggers insert at the cursor.
+ * Sits next to AddPassageImageButton and, like it, needs a filesystem to
+ * import/list sound files from the story's folder--available in Electron
+ * always, and in the browser build once a working folder is connected. A
+ * normal button click rather than a right-click menu, for the same
+ * hardware-reliability reason noted on AddPassageImageButton; the console has
+ * the passage's live CodeMirror instance, so triggers insert at the cursor.
  */
 export const AddPassageSoundButton: React.FC<
 	AddPassageSoundButtonProps
@@ -28,8 +29,9 @@ export const AddPassageSoundButton: React.FC<
 	const {disabled, editor, passage, story} = props;
 	const {t} = useTranslation();
 	const [position, setPosition] = React.useState<SoundConsolePosition>();
+	const {available} = useAssetsBridge();
 
-	if (!isElectronRenderer()) {
+	if (!available) {
 		return null;
 	}
 

@@ -1,0 +1,56 @@
+.save-folder-banner-active {
+	color: rgba(255, 255, 255, 0.45);
+	font-size: 0.85em;
+	margin-bottom: 12px;
+	padding: 0 4px;
+}
+
+.save-folder-banner-active strong {
+	color: rgba(255, 255, 255, 0.65);
+}
+
+.save-folder-banner {
+	align-items: center;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 8px;
+	display: flex;
+	gap: 16px;
+	margin-bottom: 16px;
+	padding: 14px 18px;
+}
+
+.save-folder-banner-text {
+	flex: 1;
+}
+
+.save-folder-banner-text strong {
+	color: rgba(255, 255, 255, 0.9);
+	display: block;
+	font-size: 0.95em;
+	margin-bottom: 2px;
+}
+
+.save-folder-banner-text p {
+	color: rgba(255, 255, 255, 0.5);
+	font-size: 0.85em;
+	margin: 0;
+}
+
+.save-folder-banner-button {
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 6px;
+	color: rgba(255, 255, 255, 0.85);
+	cursor: pointer;
+	flex-shrink: 0;
+	font-size: 0.85em;
+	font-weight: 600;
+	padding: 8px 16px;
+	white-space: nowrap;
+}
+
+.save-folder-banner-button:hover {
+	background: rgba(255, 255, 255, 0.15);
+	border-color: rgba(255, 255, 255, 0.3);
+}

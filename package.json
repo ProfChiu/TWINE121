@@ -123,7 +123,7 @@
 		"build:analyze": "source-map-explorer 'dist/web/static/js/*.js'",
 		"build:docs": "cd docs/en && mdbook build",
 		"build:web": "tsc && vite build",
-		"postbuild:web": "cpy --cwd 'dist/web' './**' '../../electron-build/renderer'; cd dist && cross-var zip -r twine-$npm_package_version-web.zip web && cd ..",
+		"postbuild:web": "cpy --cwd 'dist/TWINE121web' './**' '../../electron-build/renderer'; cd dist && zip -r TWINE121web.zip TWINE121web && cd ..",
 		"build:electron": "npm-run-all --parallel build:web build:electron-main --serial build:electron-bundle",
 		"build:electron-main": "tsc --project tsconfig.electron.json",
 		"build:electron-bundle": "electron-builder --config electron-builder.config.js --linux --mac --windows --publish=never",

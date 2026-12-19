@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {useTranslation} from 'react-i18next';
 import {isElectronRenderer} from '../../util/is-electron';
+import {useFileSystemContext, isFileSystemAccessSupported} from '../../store/persistence/file-system-access/file-system-context';
 import './storage-quota.css';
 
 export interface StorageQuotaProps {
@@ -9,19 +10,61 @@ export interface StorageQuotaProps {
 
 export const StorageQuota: React.FC<StorageQuotaProps> = props => {
 	const {watch} = props;
+	const {t} = useTranslation();
+	const {status, directoryName, pickDirectory, reconnect, disconnect} =
+		useFileSystemContext();
+
+	if (isElectronRenderer()) {
+		return null;
+	}
+
+	if (!isFileSystemAccessSupported()) {
+		return <LocalStorageQuota watch={watch} />;
+	}
+
+	if (status === 'active') {
+		return (
+			<span className="storage-quota storage-quota-fs">
+				<span className="storage-quota-folder" title={directoryName ?? ''}>
+					{directoryName}
+				</span>
+				<button
+					className="storage-quota-disconnect"
+					onClick={disconnect}
+					title={t('components.storageQuota.disconnect')}
+				>
+					&times;
+				</button>
+			</span>
+		);
+	}
+
+	if (status === 'needs-permission') {
+		return (
+			<span className="storage-quota">
+				<button className="storage-quota-pick" onClick={reconnect}>
+					Reconnect: {directoryName}
+				</button>
+			</span>
+		);
+	}
+
+	return (
+		<span className="storage-quota">
+			<button className="storage-quota-pick" onClick={pickDirectory}>
+				{t('components.storageQuota.chooseSaveFolder')}
+			</button>
+		</span>
+	);
+};
+
+const LocalStorageQuota: React.FC<{watch: any}> = ({watch}) => {
 	const [lastWatch, setLastWatch] = React.useState<any>();
 	const [working, setWorking] = React.useState(false);
 	const [percentFree, setPercentFree] = React.useState<string>();
-
-	// This is set to -1 so that we can hide the percentage while doing the
-	// initial calculation. Later ones will show the same percentage but with a
-	// loading icon beside it until finishes.
-
 	const {t} = useTranslation();
 
-	const hide = isElectronRenderer() || !navigator.storage?.estimate;
-
-	// When the watch prop changes, start calculating space.
+	const hide = !navigator.storage?.estimate;
 
 	React.useEffect(() => {
 		async function run() {

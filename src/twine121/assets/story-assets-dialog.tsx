@@ -18,6 +18,7 @@ import {IconButton} from '../../components/control/icon-button';
 import {DialogComponentProps} from '../../dialogs';
 import {storyWithId, useStoriesContext} from '../../store/stories';
 import {StoryAsset} from '../../electron/main-process/story-assets.types';
+import {isElectronRenderer} from '../../util/is-electron';
 import {isChapbookFormat} from '../format';
 import {useStoryAssets} from './use-story-assets';
 import {checkAssetReferences} from './validate';
@@ -154,12 +155,14 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 											onClick={() => handleInsertAnchor(asset)}
 										/>
 									)}
-									<IconButton
-										icon={<IconFolder />}
-										iconOnly
-										label={t('dialogs.storyAssets.reveal')}
-										onClick={() => revealAsset(asset)}
-									/>
+									{isElectronRenderer() && (
+										<IconButton
+											icon={<IconFolder />}
+											iconOnly
+											label={t('dialogs.storyAssets.reveal')}
+											onClick={() => revealAsset(asset)}
+										/>
+									)}
 									<ConfirmButton
 										confirmIcon={<IconTrash />}
 										confirmLabel={t('dialogs.storyAssets.delete')}

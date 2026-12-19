@@ -1,6 +1,8 @@
 import * as React from 'react';
 import {useElectronIpcPersistence} from './electron-ipc/use-electron-ipc-persistence';
+import {useFileSystemAccessPersistence} from './file-system-access/use-file-system-access-persistence';
 import {useLocalStoragePersistence} from './local-storage/use-local-storage-persistence';
+import {useFileSystemContext} from './file-system-access/file-system-context';
 import {isElectronRenderer} from '../../util/is-electron';
 import {StoriesAction, StoriesState} from '../stories';
 import {StoryFormatsAction, StoryFormatsState} from '../story-formats';
@@ -30,11 +32,24 @@ export interface PersistenceHooks {
 
 export function usePersistence(): PersistenceHooks {
 	const electronIpcPersistence = useElectronIpcPersistence();
+	const fileSystemAccessPersistence = useFileSystemAccessPersistence();
 	const localStoragePersistence = useLocalStoragePersistence();
+	const {status} = useFileSystemContext();
 
-	return React.useMemo(
-		() =>
-			isElectronRenderer() ? electronIpcPersistence : localStoragePersistence,
-		[electronIpcPersistence, localStoragePersistence]
-	);
+	return React.useMemo(() => {
+		if (isElectronRenderer()) {
+			return electronIpcPersistence;
+		}
+
+		if (status === 'active') {
+			return fileSystemAccessPersistence;
+		}
+
+		return localStoragePersistence;
+	}, [
+		electronIpcPersistence,
+		fileSystemAccessPersistence,
+		localStoragePersistence,
+		status
+	]);
 }

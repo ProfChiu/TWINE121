@@ -29,7 +29,16 @@ describe('<AssetsButton>', () => {
 	}
 
 	describe('in an Electron context', () => {
-		beforeEach(() => isElectronRendererMock.mockReturnValue(true));
+		beforeEach(() => {
+			isElectronRendererMock.mockReturnValue(true);
+			(window as any).twineElectron = {
+				listStoryAssets: jest.fn().mockResolvedValue([])
+			};
+		});
+
+		afterEach(() => {
+			delete (window as any).twineElectron;
+		});
 
 		it('opens the assets dialog when clicked', () => {
 			renderComponent();
