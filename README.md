@@ -1,3 +1,5 @@
+<img width="2666" height="1596" alt="121Cover" src="https://github.com/user-attachments/assets/96261054-8161-4f59-bcdc-65b2f8057140" />
+
 ## Twine121
 
 Twine121 is a fork of [Twine](https://twinery.org) that keeps the original
