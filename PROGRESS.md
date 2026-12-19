@@ -1,5 +1,12 @@
 # Twine121 — Progress
 
+## 2026-12-19 (usability branch: adjustment windows, left dock, asset previews)
+- Accomplished: every window except passage editors now opens floating in the middle of the screen, offset so title bars stay visible. Windows can dock on the left or right (buttons, or drag to that edge), and the map moves over so a left dock never hides passages. Images & Sounds shows image previews (click to enlarge) and plays sounds.
+- Decisions: adjustment windows always reopen centered and floating, remembering only their size (professor: they are opened briefly, then closed). All docked windows share one side, which is remembered.
+- Fixed along the way: files in stories with # in the name now load in previews and Screen Layout; hidden files like .DS_Store are no longer listed as images.
+- Verified: 281 test suites, tsc and eslint pass, plus 23 checks in an isolated copy of the real desktop app (temporary folders, no real stories touched).
+- Next: professor tries it in the desktop app; colors and fonts when the reference image arrives.
+
 ## 2026-12-19 (usability branch: tag management)
 - Accomplished: Passage Tags is now a full manager (create, rename, recolor, merge, delete, passage counts). A Tags button on the Passage tab tags all selected passages at once. Filter by Tag fades passages without the tag, with a bar to select the matches or clear the filter. Passage editors show tags as chips, and existing tags can be added with one click.
 - Decisions: the filter isn't saved, so a story always opens with everything visible. Tags no passage uses are remembered by their color, so they can't be set to "No Color".

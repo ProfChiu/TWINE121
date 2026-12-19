@@ -186,12 +186,13 @@ const TestControls: React.FC = () => {
 				{JSON.stringify(prefs.dialogLayouts)}
 			</output>
 			<output data-testid="width">{prefs.dialogWidth}</output>
+			<output data-testid="side">{prefs.dialogDockSide}</output>
 		</>
 	);
 };
 
 describe('Dialog windows', () => {
-	function renderComponent(prefs?: Partial<PrefsState>) {
+	function renderComponent(prefs?: Partial<PrefsState>, docked = true) {
 		const result = render(
 			<FakeStateProvider prefs={{dialogWidth: 600, ...prefs}}>
 				<TestControls />
@@ -199,9 +200,18 @@ describe('Dialog windows', () => {
 		);
 
 		fireEvent.click(screen.getByText('Open'));
+
+		if (docked) {
+			fireEvent.click(
+				screen.getByLabelText('components.dialogCard.dockRight')
+			);
+		}
+
 		return result;
 	}
 
+	const layout = {...bounds, floating: false};
+	const centered = {...bounds, left: 400, top: 250};
 	const dialogWindow = () =>
 		screen.getByRole('dialog').closest('.dialog-window')!;
 	const json = (id: string) => JSON.parse(screen.getByTestId(id).textContent!);
@@ -238,9 +248,35 @@ describe('Dialog windows', () => {
 
 	afterEach(() => jest.restoreAllMocks());
 
-	it('opens docked by default', () => {
-		renderComponent();
+	it('opens in the middle of the screen, at the size it was last', () => {
+		renderComponent({dialogLayouts: {TestDialog: layout}}, false);
+		expect(dialogWindow()).toHaveClass('floating');
+		expect(json('dialogs')[0].floating).toEqual(centered);
+	});
+
+	it('docks on either side with buttons', () => {
+		renderComponent({}, false);
+		fireEvent.click(screen.getByLabelText('components.dialogCard.dockLeft'));
 		expect(dialogWindow()).toHaveClass('docked');
+		expect(screen.getByTestId('side')).toHaveTextContent('left');
+		expect(
+			screen.queryByLabelText('components.dialogCard.dockLeft')
+		).not.toBeInTheDocument();
+		fireEvent.click(screen.getByLabelText('components.dialogCard.dockRight'));
+		expect(dialogWindow()).toHaveClass('docked');
+		expect(screen.getByTestId('side')).toHaveTextContent('right');
+	});
+
+	it('moves to the other side when dropped at that edge', () => {
+		renderComponent();
+		drag(screen.getByRole('heading'), [700, 10], [10, 110]);
+		expect(dialogWindow()).toHaveClass('docked');
+		expect(screen.getByTestId('side')).toHaveTextContent('left');
+
+		// The edge to drag is now on the other side of the column.
+
+		drag(screen.getByRole('separator'), [600, 100], [700, 100]);
+		expect(screen.getByTestId('width')).toHaveTextContent('700');
 	});
 
 	it('floats and docks with buttons without losing what is inside', () => {
@@ -255,7 +291,7 @@ describe('Dialog windows', () => {
 		expect(screen.getByText('Clicked 1')).toBeInTheDocument();
 		expect(json('layouts').TestDialog.floating).toBe(true);
 
-		fireEvent.click(screen.getByLabelText('components.dialogCard.dock'));
+		fireEvent.click(screen.getByLabelText('components.dialogCard.dockRight'));
 		expect(dialogWindow()).toHaveClass('docked');
 		expect(screen.getByText('Clicked 1')).toBeInTheDocument();
 		expect(json('layouts').TestDialog.floating).toBe(false);
@@ -280,25 +316,21 @@ describe('Dialog windows', () => {
 	});
 
 	it('docks when dropped at the right edge', () => {
-		renderComponent({
-			dialogLayouts: {TestDialog: {...bounds, floating: true}}
-		});
+		renderComponent({dialogLayouts: {TestDialog: layout}}, false);
 		expect(dialogWindow()).toHaveClass('floating');
 		drag(screen.getByRole('heading'), [150, 110], [1190, 110]);
 		expect(dialogWindow()).toHaveClass('docked');
 	});
 
 	it('resizes when an edge is dragged', () => {
-		renderComponent({
-			dialogLayouts: {TestDialog: {...bounds, floating: true}}
-		});
+		renderComponent({dialogLayouts: {TestDialog: layout}}, false);
 		drag(
 			document.querySelector('.dialog-window-resizer.se')!,
 			[500, 400],
 			[560, 450]
 		);
 		expect(json('dialogs')[0].floating).toEqual({
-			...bounds,
+			...centered,
 			height: 350,
 			width: 460
 		});
@@ -316,9 +348,7 @@ describe('Dialog windows', () => {
 	});
 
 	it('is accessible', async () => {
-		const {container} = renderComponent({
-			dialogLayouts: {TestDialog: {...bounds, floating: true}}
-		});
+		const {container} = renderComponent({dialogLayouts: {TestDialog: layout}}, false);
 
 		expect(await axe(container)).toHaveNoViolations();
 	});

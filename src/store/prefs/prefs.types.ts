@@ -25,6 +25,9 @@ export type PrefsAction =
 	  }
 	| {type: 'repair'; allFormats: StoryFormat[]};
 
+/** Sides of the screen where dialogs can be docked. */
+export type DockSide = 'left' | 'right';
+
 export interface PrefsState {
 	/**
 	 * What theme to use for the application.
@@ -45,6 +48,10 @@ export interface PrefsState {
 	 * family (e.g. "serif").
 	 */
 	customGoogleFonts: Record<string, string>;
+	/**
+	 * Which side of the screen docked dialogs are on.
+	 */
+	dialogDockSide: DockSide;
 	/**
 	 * Where the user last put each kind of floating dialog. Keys are the display
 	 * names of dialog components.

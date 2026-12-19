@@ -24,7 +24,8 @@ async function listAssetsInFolder(
 		});
 
 		return entries
-			.filter(entry => entry.isFile())
+			// Skip hidden files, such as the .DS_Store that macOS creates.
+			.filter(entry => entry.isFile() && !entry.name.startsWith('.'))
 			.map(entry => ({
 				kind,
 				name: entry.name,

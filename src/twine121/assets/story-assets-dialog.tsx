@@ -3,11 +3,10 @@ import {
 	IconCheck,
 	IconCopy,
 	IconFolder,
-	IconMusic,
-	IconPhoto,
 	IconTrash,
 	IconUpload
 } from '@tabler/icons';
+import classNames from 'classnames';
 import * as React from 'react';
 import {useTranslation} from 'react-i18next';
 import {DialogCard} from '../../components/container/dialog-card';
@@ -20,6 +19,7 @@ import {storyWithId, useStoriesContext} from '../../store/stories';
 import {StoryAsset} from '../../electron/main-process/story-assets.types';
 import {isElectronRenderer} from '../../util/is-electron';
 import {isChapbookFormat} from '../format';
+import {ImagePreview, SoundPreview} from './asset-preview';
 import {useStoryAssets} from './use-story-assets';
 import {checkAssetReferences} from './validate';
 import './story-assets-dialog.css';
@@ -67,6 +67,8 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 	const {assets, deleteAsset, error, importAsset, loading, revealAsset} =
 		useStoryAssets(story);
 	const [copiedKey, setCopiedKey] = React.useState<string>();
+	const [enlargedName, setEnlargedName] = React.useState<string>();
+	const [version, setVersion] = React.useState(() => Date.now());
 	const {t} = useTranslation();
 	const chapbook = isChapbookFormat(story.storyFormat);
 	const issues = React.useMemo(
@@ -78,6 +80,14 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 		await navigator.clipboard.writeText(snippet);
 		setCopiedKey(key);
 		window.setTimeout(() => setCopiedKey(undefined), 1500);
+	}
+
+	async function handleImport(kind: 'images' | 'sounds') {
+		await importAsset(kind);
+
+		// An import can replace a file that's already being previewed.
+
+		setVersion(Date.now());
 	}
 
 	function handleInsert(asset: StoryAsset) {
@@ -105,7 +115,7 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 								? 'dialogs.storyAssets.importImage'
 								: 'dialogs.storyAssets.importSound'
 						)}
-						onClick={() => importAsset(kind)}
+						onClick={() => handleImport(kind)}
 					/>
 				</div>
 				{groupAssets.length === 0 ? (
@@ -117,11 +127,30 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 						)}
 					</p>
 				) : (
-					<ul className="story-assets-list">
+					<ul className={`story-assets-list ${kind}`}>
 						{groupAssets.map(asset => (
-							<li className="story-assets-row" key={asset.name}>
-								{kind === 'images' ? <IconPhoto /> : <IconMusic />}
-								<span className="story-assets-name">{asset.name}</span>
+							<li
+								className={classNames('story-assets-row', {
+									enlarged: kind === 'images' && enlargedName === asset.name
+								})}
+								key={asset.name}
+							>
+								{kind === 'images' && (
+									<ImagePreview
+										asset={asset}
+										enlarged={enlargedName === asset.name}
+										onChangeEnlarged={value =>
+											setEnlargedName(value ? asset.name : undefined)
+										}
+										version={version}
+									/>
+								)}
+								<span className="story-assets-name" title={asset.name}>
+									{asset.name}
+								</span>
+								{kind === 'sounds' && (
+									<SoundPreview asset={asset} version={version} />
+								)}
 								<ButtonBar>
 									<IconButton
 										icon={
@@ -219,7 +248,9 @@ export const StoryAssetsDialog: React.FC<StoryAssetsDialogProps> = props => {
 						</ul>
 					</div>
 				)}
-				{!loading && (
+				{/* Assets reload whenever the story is edited, which shouldn't interrupt
+				a sound that's playing. */}
+				{(!loading || assets.length > 0) && (
 					<>
 						{renderAssetGroup('images')}
 						{renderAssetGroup('sounds')}

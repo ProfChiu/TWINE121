@@ -67,7 +67,8 @@
 		},
 		"dialogCard": {
 			"contentsCrashed": "Something went wrong with this dialog. Try closing it and opening it again.",
-			"dock": "Dock to Side",
+			"dockLeft": "Dock on Left",
+			"dockRight": "Dock on Right",
 			"float": "Open in Floating Window",
 			"resizeColumn": "Resize side panel"
 		},
@@ -299,6 +300,9 @@
 			"reveal": "Reveal in Finder",
 			"delete": "Delete",
 			"deletePrompt": "Delete “{{name}}”? This can't be undone.",
+			"enlarge": "Enlarge {{name}}",
+			"noPreview": "This file can't be previewed.",
+			"play": "Play {{name}}",
 			"noImages": "No images yet. Click \"Import Image\" to add one.",
 			"noSounds": "No sounds yet. Click \"Import Sound\" to add one.",
 			"loadError": "There was a problem loading this story's images and sounds: {{message}}",

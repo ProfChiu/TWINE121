@@ -53,8 +53,8 @@ export type DialogsAction =
 			component: React.ComponentType<any>;
 			/**
 			 * Where to float the dialog. If this key is absent altogether, then the
-			 * dialog reopens the way the user last left it. If it's present but
-			 * undefined, the dialog is always docked.
+			 * dialog floats in the middle of the screen. If it's present but
+			 * undefined, the dialog is docked.
 			 */
 			floating?: Rect;
 			id?: string;

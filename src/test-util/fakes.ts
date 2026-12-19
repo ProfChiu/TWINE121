@@ -116,6 +116,7 @@ export function fakePrefs(overrides?: Partial<PrefsState>): PrefsState {
 		codeEditorFontFamily: faker.lorem.words(2),
 		codeEditorFontScale: 0.8 + faker.number.int(0.5),
 		customGoogleFonts: {},
+		dialogDockSide: 'right',
 		dialogLayouts: {},
 		dialogWidth: faker.number.int(600),
 		disabledStoryFormatEditorExtensions: [

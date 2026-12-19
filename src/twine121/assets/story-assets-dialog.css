@@ -20,23 +20,93 @@
 }
 
 .story-assets-dialog .story-assets-list {
+	display: grid;
+	gap: var(--grid-size);
 	list-style: none;
 	margin: var(--grid-size) 0 0;
 	padding: 0;
 }
 
+.story-assets-dialog .story-assets-list.images {
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
 .story-assets-dialog .story-assets-row {
-	align-items: center;
+	border: 1px solid var(--light-gray);
+	border-radius: var(--corner-round);
+	min-width: 0;
+	padding: var(--grid-size);
+}
+
+.story-assets-dialog .images .story-assets-row {
 	display: flex;
+	flex-direction: column;
+	gap: calc(var(--grid-size) / 2);
+}
+
+.story-assets-dialog .images .story-assets-row.enlarged {
+	grid-column: 1 / -1;
+}
+
+.story-assets-dialog .images .button-bar {
+	flex-wrap: wrap;
+}
+
+.story-assets-dialog .sounds .story-assets-row {
+	align-items: center;
+	display: grid;
 	gap: var(--grid-size);
-	padding: calc(var(--grid-size) / 2) 0;
+	grid-template-columns: minmax(80px, 1fr) minmax(220px, 300px) auto;
 }
 
 .story-assets-dialog .story-assets-name {
-	flex: 1;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+/* The checkerboard makes transparent areas of an image visible. */
+
+.story-assets-dialog .asset-preview-image {
+	background: repeating-conic-gradient(
+			var(--light-gray) 0% 25%,
+			var(--white) 0% 50%
+		)
+		0 0 / 16px 16px;
+	border: none;
+	border-radius: var(--corner-round);
+	cursor: zoom-in;
+	height: 140px;
+	padding: 0;
+	width: 100%;
+}
+
+.story-assets-dialog .enlarged .asset-preview-image {
+	cursor: zoom-out;
+	height: 420px;
+}
+
+.story-assets-dialog .asset-preview-image:focus-visible {
+	outline: 2px solid var(--blue);
+}
+
+.story-assets-dialog .asset-preview-image img {
+	display: block;
+	height: 100%;
+	object-fit: contain;
+	width: 100%;
+}
+
+.story-assets-dialog .asset-preview-sound {
+	height: 36px;
+	width: 100%;
+}
+
+.story-assets-dialog .asset-preview-size,
+.story-assets-dialog .asset-preview-failed {
+	font-size: 85%;
+	margin: 0;
+	opacity: 0.7;
 }
 
 .story-assets-dialog .story-assets-error {

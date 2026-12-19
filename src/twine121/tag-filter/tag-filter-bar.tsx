@@ -12,6 +12,8 @@ import {useTagFilter} from './tag-filter-context';
 import './tag-filter-bar.css';
 
 export interface TagFilterBarProps {
+	/** Pixels taken up at the left by docked dialogs. */
+	leftInset?: number;
 	story: Story;
 }
 
@@ -19,7 +21,7 @@ export interface TagFilterBarProps {
  * Shows that the story map is filtered, so that faded passages are never a
  * mystery. Renders nothing if there's no filter.
  */
-export const TagFilterBar: React.FC<TagFilterBarProps> = ({story}) => {
+export const TagFilterBar: React.FC<TagFilterBarProps> = ({leftInset = 0, story}) => {
 	const {filter, setFilter} = useTagFilter(story);
 	const {dispatch} = useStoriesContext();
 	const {t} = useTranslation();
@@ -29,7 +31,11 @@ export const TagFilterBar: React.FC<TagFilterBarProps> = ({story}) => {
 	}
 
 	return (
-		<div className="tag-filter-bar" role="status">
+		<div
+			className="tag-filter-bar"
+			role="status"
+			style={{marginLeft: leftInset}}
+		>
 			<TagBadges tagColors={story.tagColors} tags={filter} />
 			<span>
 				{t('twine121.tagFilter.summary', {

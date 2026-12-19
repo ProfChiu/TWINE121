@@ -1,7 +1,9 @@
 @import '../../styles/metrics.css';
 @import '../../styles/colors.css';
 
-.layout-designer-dialog.dialog-card {
+/* The docked column is usually too narrow for the controls and preview. */
+
+.dialog-window.docked .layout-designer-dialog.dialog-card {
 	width: 800px;
 }
 

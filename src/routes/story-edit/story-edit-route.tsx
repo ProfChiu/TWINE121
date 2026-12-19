@@ -2,7 +2,7 @@ import * as React from 'react';
 import {useParams} from 'react-router-dom';
 import {MainContent} from '../../components/container/main-content';
 import {DocumentTitle} from '../../components/document-title/document-title';
-import {DialogsContextProvider} from '../../dialogs';
+import {DialogsContextProvider, useDock} from '../../dialogs';
 import { usePrefsContext } from '../../store/prefs';
 import {storyWithId} from '../../store/stories';
 import {
@@ -42,7 +42,7 @@ export const InnerStoryEditRoute: React.FC = () => {
 	} = usePassageChangeHandlers(story);
 	const visibleZoom = useZoomTransition(story.zoom, mainContent.current);
 	const {addImage, available: addImageAvailable} = useAddPassageImage(story);
-
+	const {left: leftInset} = useDock();
 	const {filter: tagFilter} = useTagFilter(story);
 
 	useZoomShortcuts(story);
@@ -56,7 +56,12 @@ export const InnerStoryEditRoute: React.FC = () => {
 				onOpenFuzzyFinder={() => setFuzzyFinderOpen(true)}
 				story={story}
 			/>
-			<MainContent grabbable padded={false} ref={mainContent}>
+			<MainContent
+				grabbable
+				leftInset={leftInset}
+				padded={false}
+				ref={mainContent}
+			>
 				<MarqueeablePassageMap
 					container={mainContent}
 					formatName={story.storyFormat}
@@ -83,7 +88,7 @@ export const InnerStoryEditRoute: React.FC = () => {
 					story={story}
 				/>
 			</MainContent>
-			<TagFilterBar story={story} />
+			<TagFilterBar leftInset={leftInset} story={story} />
 		</div>
 	);
 };

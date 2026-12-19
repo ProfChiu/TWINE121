@@ -1,6 +1,7 @@
 import * as React from 'react';
 import {DraggableCore} from 'react-draggable';
 import {useTranslation} from 'react-i18next';
+import {DockSide} from '../../store/prefs';
 import {clampDockWidth, minDockWidth, Size} from './window-layout';
 
 const keyboardStep = 20;
@@ -11,30 +12,37 @@ export interface DockResizerProps {
 	onChange: (width: number) => void;
 	/** Called once a change is finished. */
 	onCommit: (width: number) => void;
-	/** Distance from the right edge of the container. */
-	right: number;
+	/** Distance from the side of the container the column is on. */
+	offset: number;
+	side: DockSide;
 	width: number;
 }
 
 /**
- * The draggable left edge of the docked column.
+ * The draggable inner edge of the docked column.
  */
 export const DockResizer: React.FC<DockResizerProps> = props => {
-	const {container, onChange, onCommit, right, width} = props;
+	const {container, onChange, onCommit, offset, side, width} = props;
 	const start = React.useRef({width, x: 0});
 	const {t} = useTranslation();
 
+	// Which way the pointer has to move to make the column wider.
+	const direction = side === 'left' ? 1 : -1;
+
 	const widthAt = (x: number) =>
-		clampDockWidth(start.current.width + start.current.x - x, container);
+		clampDockWidth(
+			start.current.width + direction * (x - start.current.x),
+			container
+		);
 
 	function handleKeyDown(event: React.KeyboardEvent) {
-		const change = {ArrowLeft: keyboardStep, ArrowRight: -keyboardStep}[
+		const change = {ArrowLeft: -keyboardStep, ArrowRight: keyboardStep}[
 			event.key
 		];
 
 		if (change) {
 			event.preventDefault();
-			onCommit(clampDockWidth(width + change, container));
+			onCommit(clampDockWidth(width + direction * change, container));
 		}
 	}
 
@@ -62,7 +70,7 @@ export const DockResizer: React.FC<DockResizerProps> = props => {
 				className="dialog-dock-resizer"
 				onKeyDown={handleKeyDown}
 				role="separator"
-				style={{right}}
+				style={{[side]: offset}}
 				tabIndex={0}
 			/>
 		</DraggableCore>

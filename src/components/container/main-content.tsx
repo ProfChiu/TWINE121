@@ -7,13 +7,19 @@ import './main-content.css';
 export interface MainContentProps
 	extends React.ComponentPropsWithoutRef<'div'> {
 	grabbable?: boolean;
+	/**
+	 * Pixels to leave free at the left for docked dialogs. Scrolling can't reveal
+	 * anything to the left of the content's start, so dialogs can't cover it there.
+	 */
+	leftInset?: number;
 	padded?: boolean;
 	title?: string;
 }
 
 export const MainContent = React.forwardRef<HTMLDivElement, MainContentProps>(
 	(props, ref) => {
-		const {children, grabbable, title} = props;
+		const {children, grabbable, leftInset = 0, title} = props;
+		const lastLeft = React.useRef<number>();
 		const containerRef = React.useRef<HTMLDivElement>(null);
 		const className = classNames('main-content', {
 			padded: props.padded ?? true
@@ -23,6 +29,21 @@ export const MainContent = React.forwardRef<HTMLDivElement, MainContentProps>(
 			ref,
 			() => containerRef.current as HTMLDivElement
 		);
+
+		// Keep what the user was looking at in the same place on the screen when the
+		// inset changes.
+
+		React.useLayoutEffect(() => {
+			if (containerRef.current) {
+				const {left} = containerRef.current.getBoundingClientRect();
+
+				if (lastLeft.current !== undefined && left !== lastLeft.current) {
+					containerRef.current.scrollLeft += left - lastLeft.current;
+				}
+
+				lastLeft.current = left;
+			}
+		}, [leftInset]);
 
 		React.useEffect(() => {
 			if (containerRef.current) {
@@ -95,7 +116,15 @@ export const MainContent = React.forwardRef<HTMLDivElement, MainContentProps>(
 		}, [grabbable]);
 
 		return (
-			<div className={className} ref={containerRef}>
+			<div
+				className={className}
+				ref={containerRef}
+				style={
+					leftInset > 0
+						? {left: `calc(${leftInset}px + 2 * var(--grid-size))`}
+						: undefined
+				}
+			>
 				{title && (
 					<>
 						<DocumentTitle title={title} />

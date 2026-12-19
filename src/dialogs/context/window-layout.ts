@@ -19,7 +19,7 @@ export const minWindowWidth = 320;
 export const minWindowHeight = 160;
 export const minDockWidth = 360;
 
-/** How close to the right edge a window must be dropped to dock it. */
+/** How close to either side a window must be dropped to dock it. */
 export const dockZoneWidth = 40;
 
 const cascadeOffset = 30;
@@ -130,6 +130,60 @@ export function cascadeWindow(rect: Rect, others: Rect[]): Rect {
 	}
 
 	return result;
+}
+
+/** Height of the part of a window that must stay visible behind others. */
+const titleBarHeight = 40;
+
+/**
+ * Places a new window in the middle of the container, or as close to it as
+ * possible without hiding the title bars of windows that are already open.
+ */
+export function centerWindow(
+	{height, width}: Size,
+	others: Rect[],
+	container: Size
+): Rect {
+	const size = clampWindow({height, width, left: 0, top: 0}, container);
+	const center = {
+		...size,
+		left: Math.max(0, Math.round((container.width - size.width) / 2)),
+		top: Math.max(0, Math.round((container.height - size.height) / 2))
+	};
+
+	if (container.width <= 0 || container.height <= 0) {
+		return center;
+	}
+
+	function hiddenTitles(rect: Rect) {
+		return others.filter(
+			other =>
+				rect.top < other.top + titleBarHeight &&
+				rect.top + rect.height > other.top &&
+				Math.min(rect.left + rect.width, other.left + other.width) -
+					Math.max(rect.left, other.left) >
+					other.width / 2
+		).length;
+	}
+
+	const steps = Array.from({length: 25}, (_, index) => index - 12);
+	const candidates = steps
+		.flatMap(x => steps.map(y => ({x, y})))
+		.sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+		.map(({x, y}) =>
+			clampWindow(
+				{
+					...center,
+					left: center.left + x * titleBarHeight,
+					top: center.top + y * titleBarHeight
+				},
+				container
+			)
+		);
+
+	return candidates.reduce((best, candidate) =>
+		hiddenTitles(candidate) < hiddenTitles(best) ? candidate : best
+	);
 }
 
 /**

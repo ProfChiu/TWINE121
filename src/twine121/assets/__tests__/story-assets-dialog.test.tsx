@@ -91,7 +91,7 @@ describe('<StoryAssetsDialog>', () => {
 	describe('with an existing image asset', () => {
 		beforeEach(() => {
 			twineElectron.listStoryAssets.mockResolvedValue([
-				{kind: 'images', name: 'cover.png', relativePath: 'images/cover.png'}
+				{kind: 'images', name: 'cover.png', relativePath: 'images/cover.png', absolutePath: '/Stories/Test #1/images/cover.png'}
 			]);
 		});
 
@@ -180,6 +180,25 @@ describe('<StoryAssetsDialog>', () => {
 			);
 		});
 
+		it('previews the image, and enlarges it when clicked', async () => {
+			renderComponent();
+
+			const preview = await screen.findByRole('button', {
+				name: 'dialogs.storyAssets.enlarge'
+			});
+			const image = preview.querySelector('img')!;
+
+			expect(image.src).toMatch(
+				/^file:\/\/\/Stories\/Test%20%231\/images\/cover\.png\?v=/
+			);
+			fireEvent.click(preview);
+			expect(preview).toHaveAttribute('aria-expanded', 'true');
+			fireEvent.error(image);
+			expect(
+				screen.getByText('dialogs.storyAssets.noPreview')
+			).toBeInTheDocument();
+		});
+
 		it('keeps the plain Insert and Insert as Anchor feedback states independent', async () => {
 			renderComponent();
 			await screen.findByText('cover.png');
@@ -196,8 +215,35 @@ describe('<StoryAssetsDialog>', () => {
 	describe('with an existing sound asset', () => {
 		beforeEach(() => {
 			twineElectron.listStoryAssets.mockResolvedValue([
-				{kind: 'sounds', name: 'theme.mp3', relativePath: 'sounds/theme.mp3'}
+				{kind: 'sounds', name: 'theme.mp3', relativePath: 'sounds/theme.mp3', absolutePath: '/Stories/Test #1/sounds/theme.mp3'}
 			]);
+		});
+
+		it('can play the sound, stopping any other', async () => {
+			twineElectron.listStoryAssets.mockResolvedValue(
+				['a.mp3', 'b.mp3'].map(name => ({
+					kind: 'sounds',
+					name,
+					relativePath: `sounds/${name}`,
+					absolutePath: `/Stories/Test #1/sounds/${name}`
+				}))
+			);
+
+			const pause = jest
+				.spyOn(HTMLMediaElement.prototype, 'pause')
+				.mockImplementation(() => {});
+
+			renderComponent();
+			await screen.findByText('a.mp3');
+
+			const [first, second] = Array.from(document.querySelectorAll('audio'));
+
+			expect(first.src).toMatch(
+				/^file:\/\/\/Stories\/Test%20%231\/sounds\/a\.mp3\?v=/
+			);
+			fireEvent.play(second);
+			expect(pause.mock.instances).toEqual([first]);
+			pause.mockRestore();
 		});
 
 		it('does not offer Insert as Anchor for a sound', async () => {

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import {fileUrl} from '../assets/file-url';
 import {hexToRgba} from './generate-css';
 import {LayoutTokens, resolveFontInfo} from './layout-tokens';
 
@@ -52,7 +53,7 @@ export const LayoutMockPreview: React.FC<LayoutMockPreviewProps> = props => {
 		fontFamily: font.googleName ? font.harloweFamily : undefined,
 		fontSize: tokens.baseFontSize,
 		backgroundImage: backdropAbsolutePath
-			? `url("file://${backdropAbsolutePath}")`
+			? `url("${fileUrl(backdropAbsolutePath)}")`
 			: undefined
 	};
 	const contentStyle: React.CSSProperties = {
@@ -66,7 +67,7 @@ export const LayoutMockPreview: React.FC<LayoutMockPreviewProps> = props => {
 		width: tokens.leftPanelWidth,
 		backgroundColor: '#333333',
 		backgroundImage: leftPanelAbsolutePath
-			? `url("file://${leftPanelAbsolutePath}")`
+			? `url("${fileUrl(leftPanelAbsolutePath)}")`
 			: undefined
 	};
 	const anchorPlaceholderStyle: React.CSSProperties = {

@@ -1,4 +1,5 @@
 import {
+	centerWindow,
 	cascadeWindow,
 	clampDockWidth,
 	clampWindow,
@@ -100,5 +101,43 @@ describe('clampDockWidth()', () => {
 		expect(clampDockWidth(10, container)).toBe(minDockWidth);
 		expect(clampDockWidth(500.4, container)).toBe(500);
 		expect(clampDockWidth(5000, container)).toBe(960);
+	});
+});
+
+describe('centerWindow()', () => {
+	const container = {height: 800, width: 1200};
+
+	it('centers the first window', () =>
+		expect(centerWindow({height: 300, width: 400}, [], container)).toEqual({
+			height: 300,
+			left: 400,
+			top: 250,
+			width: 400
+		}));
+
+	it('never hides the title bar of a window that is open', () => {
+		const sizes = [
+			{height: 300, width: 400},
+			{height: 400, width: 500},
+			{height: 300, width: 400}
+		];
+		const open = sizes.reduce<any[]>(
+			(result, size) => [...result, centerWindow(size, result, container)],
+			[]
+		);
+
+		open.forEach((window, index) =>
+			open.slice(0, index).forEach(behind => {
+				const covered =
+					Math.min(window.left + window.width, behind.left + behind.width) -
+					Math.max(window.left, behind.left);
+
+				expect(
+					window.top >= behind.top + 40 ||
+						window.top + window.height <= behind.top ||
+						covered <= behind.width / 2
+				).toBe(true);
+			})
+		);
 	});
 });

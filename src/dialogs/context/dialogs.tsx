@@ -2,7 +2,7 @@ import * as React from 'react';
 import {useScrollbarSize} from 'react-scrollbar-size';
 import {CSSTransition, TransitionGroup} from 'react-transition-group';
 import {useDialogsContext} from '.';
-import {setPref, usePrefsContext} from '../../store/prefs';
+import {DockSide, setPref, usePrefsContext} from '../../store/prefs';
 import {Rect} from '../../util/geometry';
 import {Dialog} from '../dialogs.types';
 import {dockDialog, floatDialog} from './action-creators';
@@ -18,16 +18,24 @@ const DialogTransition: React.FC = props => (
 	</CSSTransition>
 );
 
-export const Dialogs: React.FC = () => {
+export interface DialogsProps {
+	/** Receives the element that floating dialogs are positioned in. */
+	containerRef?: React.RefObject<HTMLDivElement>;
+}
+
+export const Dialogs: React.FC<DialogsProps> = props => {
 	const {height, width} = useScrollbarSize();
 	const {dispatch: prefsDispatch, prefs} = usePrefsContext();
 	const {dispatch, dialogs} = useDialogsContext();
-	const containerRef = React.useRef<HTMLDivElement>(null);
+	const ownContainerRef = React.useRef<HTMLDivElement>(null);
+	const containerRef = props.containerRef ?? ownContainerRef;
 	const [container, setContainer] = React.useState<Size>({height: 0, width: 0});
 
 	// Set only while the user is dragging the edge of the docked column.
 	const [draggedWidth, setDraggedWidth] = React.useState<number>();
 	const dockWidth = draggedWidth ?? prefs.dialogWidth;
+	const dockSide = prefs.dialogDockSide;
+	const openSide = dockSide === 'left' ? 'Right' : 'Left';
 
 	// Track container size so that floating windows always stay reachable.
 
@@ -45,18 +53,20 @@ export const Dialogs: React.FC = () => {
 		measure();
 		window.addEventListener('resize', measure);
 		return () => window.removeEventListener('resize', measure);
-	}, [height, width]);
+	}, [containerRef, height, width]);
 
 	const hasDocked = dialogs.some(
 		dialog => !dialog.floating && !dialog.maximized
 	);
 	const containerStyle: React.CSSProperties = {
-		paddingLeft: `calc(100% - (${dockWidth}px + 2 * (var(--grid-size))))`,
+		alignItems: dockSide === 'left' ? 'flex-start' : 'flex-end',
+		[`padding${openSide}`]: `calc(100% - (${dockWidth}px + 2 * (var(--grid-size))))`,
 		marginBottom: height,
 		marginRight: width
 	};
 	const maximizedStyle: React.CSSProperties = {
-		marginRight: hasDocked ? `calc(${dockWidth}px + var(--grid-size))` : 0
+		[dockSide === 'left' ? 'marginLeft' : 'marginRight']: hasDocked
+			? `calc(${dockWidth}px + var(--grid-size))` : 0
 	};
 
 	function rememberLayout({component}: Dialog, bounds?: Rect) {
@@ -89,9 +99,15 @@ export const Dialogs: React.FC = () => {
 		rememberLayout(dialogs[index], placed);
 	}
 
-	function handleDock(index: number) {
-		dispatch(dockDialog(index));
-		rememberLayout(dialogs[index]);
+	function handleDock(index: number, side: DockSide) {
+		if (side !== dockSide) {
+			prefsDispatch(setPref('dialogDockSide', side));
+		}
+
+		if (dialogs[index].floating) {
+			dispatch(dockDialog(index));
+			rememberLayout(dialogs[index]);
+		}
 	}
 
 	return (
@@ -119,10 +135,11 @@ export const Dialogs: React.FC = () => {
 								bounds={dialog.floating}
 								collapsed={dialog.collapsed}
 								container={container}
+								dockSide={dockSide}
 								dockWidth={dockWidth}
 								maximized={dialog.maximized}
 								maximizedStyle={maximizedStyle}
-								onDock={() => handleDock(index)}
+								onDock={side => handleDock(index, side)}
 								onFloat={(bounds, dragged) =>
 									handleFloat(index, bounds, dragged)
 								}
@@ -152,7 +169,8 @@ export const Dialogs: React.FC = () => {
 						setDraggedWidth(undefined);
 						prefsDispatch(setPref('dialogWidth', value));
 					}}
-					right={dockWidth - width}
+					offset={dockWidth - width}
+					side={dockSide}
 					width={dockWidth}
 				/>
 			)}

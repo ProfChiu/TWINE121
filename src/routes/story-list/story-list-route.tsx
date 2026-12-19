@@ -7,7 +7,8 @@ import {SaveFolderBanner} from '../../components/save-folder-banner/save-folder-
 import {
 	AppDonationDialog,
 	DialogsContextProvider,
-	useDialogsContext
+	useDialogsContext,
+	useDock
 } from '../../dialogs';
 import {usePrefsContext} from '../../store/prefs';
 import {useDonationCheck} from '../../store/prefs/use-donation-check';
@@ -24,6 +25,7 @@ import {ClickAwayListener} from '../../components/click-away-listener';
 
 export const InnerStoryListRoute: React.FC = () => {
 	const {dispatch: dialogsDispatch} = useDialogsContext();
+	const {left: leftInset} = useDock();
 	const {dispatch: storiesDispatch, stories} = useStoriesContext();
 	const {prefs} = usePrefsContext();
 	const {shouldShowDonationPrompt} = useDonationCheck();
@@ -74,6 +76,7 @@ export const InnerStoryListRoute: React.FC = () => {
 				onClickAway={() => storiesDispatch(deselectAllStories())}
 			>
 				<MainContent
+					leftInset={leftInset}
 					title={t(
 						prefs.storyListTagFilter.length > 0
 							? 'routes.storyList.taggedTitleCount'

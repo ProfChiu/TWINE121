@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import * as React from 'react';
 import {DraggableCore, DraggableData, DraggableEvent} from 'react-draggable';
+import {DockSide} from '../../store/prefs';
 import {Rect} from '../../util/geometry';
 import {
 	clampWindow,
@@ -33,15 +34,18 @@ export interface DialogWindowProps {
 	/** Position of the window if it's floating. If omitted, it's docked. */
 	bounds?: Rect;
 	children: (props: {
+		dockSide: DockSide;
 		floating: boolean;
-		onChangeFloating: (value: boolean) => void;
+		onChangeFloating: (value: boolean, side?: DockSide) => void;
 	}) => React.ReactNode;
 	collapsed: boolean;
 	container: Size;
+	/** Which side of the screen the docked column is on. */
+	dockSide: DockSide;
 	dockWidth: number;
 	maximized: boolean;
 	maximizedStyle: React.CSSProperties;
-	onDock: () => void;
+	onDock: (side: DockSide) => void;
 	/** `dragged` is false if the user used a button, not the mouse. */
 	onFloat: (bounds: Rect, dragged: boolean) => void;
 	onRaise: () => void;
@@ -67,6 +71,7 @@ export const DialogWindow: React.FC<DialogWindowProps> = props => {
 		children,
 		collapsed,
 		container,
+		dockSide,
 		dockWidth,
 		maximized,
 		maximizedStyle,
@@ -79,7 +84,7 @@ export const DialogWindow: React.FC<DialogWindowProps> = props => {
 	const nodeRef = React.useRef<HTMLDivElement>(null);
 	const dragStart = React.useRef<DragStart>();
 	const [preview, setPreview] = React.useState<Rect>();
-	const [overDock, setOverDock] = React.useState(false);
+	const [overDock, setOverDock] = React.useState<DockSide>();
 	const floating = !!bounds;
 
 	function containerRect() {
@@ -105,9 +110,9 @@ export const DialogWindow: React.FC<DialogWindowProps> = props => {
 		};
 	}
 
-	function handleChangeFloating(value: boolean) {
+	function handleChangeFloating(value: boolean, side = dockSide) {
 		if (!value) {
-			onDock();
+			onDock(side);
 			return;
 		}
 
@@ -122,7 +127,9 @@ export const DialogWindow: React.FC<DialogWindowProps> = props => {
 				clampWindow(
 					remembered ?? {
 						...rect,
-						left: rect.left - rect.width / 2,
+						left:
+							rect.left +
+							(dockSide === 'left' ? rect.width : -rect.width) / 2,
 						top: rect.top + 40
 					},
 					container
@@ -157,9 +164,17 @@ export const DialogWindow: React.FC<DialogWindowProps> = props => {
 
 	function movedTo(data: DraggableData) {
 		const {rect, x, y} = dragStart.current!;
+		const outer = containerRect();
+		let overDock: DockSide | undefined;
+
+		if (data.x < outer.left + dockZoneWidth) {
+			overDock = 'left';
+		} else if (data.x > outer.right - dockZoneWidth) {
+			overDock = 'right';
+		}
 
 		return {
-			overDock: data.x > containerRect().right - dockZoneWidth,
+			overDock,
 			rect: {...rect, left: rect.left + data.x - x, top: rect.top + data.y - y}
 		};
 	}
@@ -194,14 +209,14 @@ export const DialogWindow: React.FC<DialogWindowProps> = props => {
 
 			if (!result.overDock) {
 				onFloat(clampWindow(result.rect, container), true);
-			} else if (floating) {
-				onDock();
+			} else if (floating || result.overDock !== dockSide) {
+				onDock(result.overDock);
 			}
 		}
 
 		dragStart.current = undefined;
 		setPreview(undefined);
-		setOverDock(false);
+		setOverDock(undefined);
 	}
 
 	function handleResizeStart(event: DraggableEvent, data: DraggableData) {
@@ -280,7 +295,11 @@ export const DialogWindow: React.FC<DialogWindowProps> = props => {
 					ref={nodeRef}
 					style={style}
 				>
-					{children({floating, onChangeFloating: handleChangeFloating})}
+					{children({
+						dockSide,
+						floating,
+						onChangeFloating: handleChangeFloating
+					})}
 					{floating &&
 						!maximized &&
 						directions.map(direction => (
@@ -304,7 +323,10 @@ export const DialogWindow: React.FC<DialogWindowProps> = props => {
 				<div className="dialog-window-ghost" style={preview} />
 			)}
 			{preview && overDock && (
-				<div className="dialog-dock-hint" style={{width: dockWidth}} />
+				<div
+					className="dialog-dock-hint"
+					style={{[overDock]: 0, width: dockWidth}}
+				/>
 			)}
 		</>
 	);

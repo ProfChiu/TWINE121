@@ -29,7 +29,10 @@ describe('listStoryAssets', () => {
 		readdirMock.mockImplementation((path: string) => {
 			switch (path) {
 				case `${folderPath}/images`:
-					return Promise.resolve([{name: 'cover.png', isFile: () => true}]);
+					return Promise.resolve([
+						{name: '.DS_Store', isFile: () => true},
+						{name: 'cover.png', isFile: () => true}
+					]);
 
 				case `${folderPath}/sounds`:
 					return Promise.resolve([{name: 'theme.mp3', isFile: () => true}]);

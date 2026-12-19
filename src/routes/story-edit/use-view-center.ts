@@ -1,6 +1,5 @@
 import * as React from 'react';
-import {useDialogsContext} from '../../dialogs';
-import {usePrefsContext} from '../../store/prefs';
+import {useDock} from '../../dialogs';
 import {Story} from '../../store/stories';
 import {Point} from '../../util/geometry';
 
@@ -8,11 +7,11 @@ export function useViewCenter(
 	story: Story,
 	elementRef: React.RefObject<HTMLElement>
 ) {
-	const {dialogs} = useDialogsContext();
-	const {prefs} = usePrefsContext();
 
-	// Floating dialogs don't take up space at the side of the screen.
-	const hasDocked = dialogs.some(dialog => !dialog.floating);
+	// Dialogs docked on the right cover part of the map. Ones on the left don't,
+	// because the map moves over to make room for them.
+
+	const {right: covered} = useDock();
 
 	const getCenter = React.useCallback(() => {
 		if (!elementRef.current) {
@@ -45,13 +44,11 @@ export function useViewCenter(
 				top: (top - height / story.zoom / 2) * story.zoom
 			};
 
-			if (hasDocked) {
-				scroll.left += prefs.dialogWidth / 2;
-			}
+			scroll.left += covered / 2;
 
 			elementRef.current.scrollTo(scroll);
 		},
-		[elementRef, hasDocked, prefs.dialogWidth, story.zoom]
+		[covered, elementRef, story.zoom]
 	);
 
 	return {getCenter, setCenter};

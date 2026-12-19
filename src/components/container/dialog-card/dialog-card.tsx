@@ -5,11 +5,13 @@ import {
 	IconAppWindow,
 	IconChevronDown,
 	IconChevronUp,
+	IconLayoutSidebar,
 	IconLayoutSidebarRight,
 	IconMaximize,
 	IconMinimize,
 	IconX
 } from '@tabler/icons';
+import {DockSide} from '../../../store/prefs/prefs.types';
 import {Card} from '../card';
 import {IconButton} from '../../control/icon-button';
 import './dialog-card.css';
@@ -19,6 +21,10 @@ import {ErrorMessage} from '../../error';
 export interface DialogCardProps {
 	className?: string;
 	collapsed: boolean;
+	/**
+	 * Which side of the screen docked dialogs are on.
+	 */
+	dockSide?: DockSide;
 	fixedSize?: boolean;
 	/**
 	 * Is this in a floating window? Only used if `onChangeFloating` is set.
@@ -32,10 +38,10 @@ export interface DialogCardProps {
 	maximized?: boolean;
 	onChangeCollapsed: (value: boolean) => void;
 	/**
-	 * Called when the user asks to float or dock the dialog. If omitted, the
-	 * dialog can't be moved.
+	 * Called when the user asks to float the dialog or dock it at a side. If
+	 * omitted, the dialog can't be moved.
 	 */
-	onChangeFloating?: (value: boolean) => void;
+	onChangeFloating?: (value: boolean, side?: DockSide) => void;
 	onChangeHighlighted: (value: boolean) => void;
 	onChangeMaximized: (value: boolean) => void;
 	onClose: (event?: React.KeyboardEvent | React.MouseEvent) => void;
@@ -46,6 +52,7 @@ export const DialogCard: React.FC<DialogCardProps> = props => {
 		children,
 		className,
 		collapsed,
+		dockSide,
 		fixedSize,
 		floating,
 		headerAction,
@@ -108,19 +115,35 @@ export const DialogCard: React.FC<DialogCardProps> = props => {
 					)}
 					<div className="dialog-card-header-controls">
 						{onChangeFloating && !maximized && (
-							<IconButton
-								icon={
-									floating ? <IconLayoutSidebarRight /> : <IconAppWindow />
-								}
-								iconOnly
-								label={
-									floating
-										? t('components.dialogCard.dock')
-										: t('components.dialogCard.float')
-								}
-								onClick={() => onChangeFloating(!floating)}
-								tooltipPosition="bottom"
-							/>
+							<>
+								{!floating && (
+									<IconButton
+										icon={<IconAppWindow />}
+										iconOnly
+										label={t('components.dialogCard.float')}
+										onClick={() => onChangeFloating(true)}
+										tooltipPosition="bottom"
+									/>
+								)}
+								{(floating || dockSide !== 'left') && (
+									<IconButton
+										icon={<IconLayoutSidebar />}
+										iconOnly
+										label={t('components.dialogCard.dockLeft')}
+										onClick={() => onChangeFloating(false, 'left')}
+										tooltipPosition="bottom"
+									/>
+								)}
+								{(floating || dockSide === 'left') && (
+									<IconButton
+										icon={<IconLayoutSidebarRight />}
+										iconOnly
+										label={t('components.dialogCard.dockRight')}
+										onClick={() => onChangeFloating(false, 'right')}
+										tooltipPosition="bottom"
+									/>
+								)}
+							</>
 						)}
 						{maximizable && (
 							<IconButton
