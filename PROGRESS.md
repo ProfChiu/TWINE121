@@ -1,5 +1,10 @@
 # Twine121 — Progress
 
+## 2026-12-19 (version 2.1.0, usability branch started)
+- Accomplished: bumped Twine121 to 2.1.0 on `main` and started the `usability` branch from it.
+- Decisions: 2.1.0 because 2.0.0 was the web version's label and the last desktop release was 1.0.0. `package.json` stays at 2.12.0, the upstream Twine version. A branch is used here at the professor's request, an exception to the main-only rule.
+- Next: on `usability`, improve window management, tag management and the UI's look. Agree on the scope of each before building.
+
 ## 2026-12-19 (desktop launch crash fixed: damaged Electron install)
 - Accomplished: `Launch Twine121.command` crashed with "Library not loaded: libffmpeg.dylib". The symlinks inside `node_modules/electron/dist` had turned into empty folders, probably from a move or copy of the project. Replaced it with the checksum-verified v41.2.0 copy already in `~/Library/Caches/electron`; no app code changed.
 - Verified: Electron starts and loads a test window. Twine121 itself still needs a live launch.

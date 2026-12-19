@@ -12,9 +12,9 @@
  */
 export const twine121Info = {
 	/** Twine121's own version, independent of upstream Twine's. */
-	version: '2.0.0',
+	version: '2.1.0',
 	/** Release date of that version, ISO 8601 (YYYY-MM-DD). */
-	lastUpdated: '2026-09-11',
+	lastUpdated: '2026-12-19',
 	/** The upstream Twine release this fork is currently based on. */
 	upstreamVersion: '2.12.0',
 	/** The project Twine121 forks from. */
