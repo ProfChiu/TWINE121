@@ -16,8 +16,8 @@ export const toolWindowSizes: Record<string, Size> = {
 	StoryDetailsDialog: {height: 300, width: 600},
 	StoryFormatsDialog: {height: 640, width: 700},
 	StoryImportDialog: {height: 360, width: 560},
-	StoryJavaScriptDialog: {height: 560, width: 760},
+	StoryJavaScriptDialog: {height: 620, width: 900},
 	StorySearchDialog: {height: 320, width: 600},
-	StoryStylesheetDialog: {height: 560, width: 760},
+	StoryStylesheetDialog: {height: 620, width: 900},
 	StoryTagsDialog: {height: 360, width: 600}
 };

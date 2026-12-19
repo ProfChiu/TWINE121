@@ -1,5 +1,12 @@
 # Twine121 — Progress
 
+## 2026-12-19 (usability branch: JavaScript and Stylesheet windows)
+- Accomplished: both windows now have line numbers, collapse arrows, Collapse All / Expand All, Tidy Up, Find and Replace, matching and auto-closing brackets, and a plain-language message for the first mistake with its line number.
+- Decisions: code stays as real lines (professor's request), so the sound library is now added as its readable source instead of one 27,000-character line, and starts collapsed. It adds about 55 KB to stories that use Add Sound. Older stories switch over when Tidy Up is clicked or a sound is added. Tidy Up, Replace and Find leave the parts Twine121 manages alone.
+- Added: js-beautify and acorn (both work offline).
+- Verified: tsc, eslint and 283 of 284 test suites pass, plus 29 checks in an isolated copy of the desktop app, including the sound library loading under Harlowe's and Chapbook's way of running it. The failing suite, marqueeable-passage-map, is unreliable without these changes too (5 of 12 runs failed on the previous commit).
+- Next: fix that unreliable test; colors and fonts when the reference image arrives.
+
 ## 2026-12-19 (usability branch: Images & Sounds usage and Add to Passage)
 - Accomplished: each image and sound lists where it's used (passages, Screen Layout, Story Stylesheet, Story JavaScript). Clicking a passage name opens it and finds it on the map, and deleting a file in use says where it will stop working. "Insert" and "Insert as Anchor" are now one "Add to Passage" button that adds at the cursor of the passage used last, or "Copy Code" if none is open.
 - Decisions: "Anchor" wording is gone: the Screen Layout slider is "Space Below Images" and the Add Image option is "Above Text". Unused files say "No use found" because paths built by code can't be detected; nothing is deleted automatically.

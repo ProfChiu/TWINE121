@@ -1,0 +1,87 @@
+@import '../../styles/colors.css';
+@import '../../styles/metrics.css';
+
+.dialog-card .dialog-editor .story-code-editor .CodeMirror {
+	padding: 0;
+}
+
+.story-code-editor {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+
+.story-code-editor .CodeMirror-gutters {
+	background: var(--off-white);
+	border-right: 1px solid var(--light-gray);
+}
+
+.story-code-editor .CodeMirror-linenumber {
+	color: var(--gray);
+}
+
+.story-code-editor .CodeMirror-foldgutter {
+	width: 1.2em;
+}
+
+.story-code-editor .CodeMirror-foldgutter-open,
+.story-code-editor .CodeMirror-foldgutter-folded {
+	color: var(--dark-blue);
+	text-align: center;
+}
+
+.story-code-editor .CodeMirror-foldmarker {
+	background: var(--light-blue);
+	border-radius: var(--corner-round);
+	color: var(--dark-blue);
+	font-family: inherit;
+	margin: 0 4px;
+	padding: 0 6px;
+	text-shadow: none;
+}
+
+.story-code-editor .CodeMirror-matchingbracket {
+	background: var(--light-blue);
+	color: inherit;
+	outline: 1px solid var(--blue);
+}
+
+/* The default is 100, which is behind floating windows. */
+
+.CodeMirror-lint-tooltip {
+	z-index: 10001;
+}
+
+.code-find-bar {
+	padding: 0 var(--grid-size);
+}
+
+.code-find-row {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--grid-size);
+}
+
+/* Line up the fields in both rows. */
+
+.code-find-row .text-input-label {
+	display: inline-block;
+	min-width: 6.5em;
+}
+
+.code-find-bar .code-find-count {
+	min-width: 6em;
+}
+
+.code-problem {
+	background: none;
+	border: none;
+	border-top: 1px solid var(--light-gray);
+	color: var(--dark-red);
+	cursor: pointer;
+	font: inherit;
+	padding: var(--grid-size);
+	text-align: left;
+	width: 100%;
+}

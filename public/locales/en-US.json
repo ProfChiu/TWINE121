@@ -593,6 +593,32 @@
 		"replaceAllText": "Replace All"
 	},
 	"twine121": {
+		"codeEditor": {
+			"closeFind": "Close Find",
+			"collapseAll": "Collapse All",
+			"currentMatch": "{{index}} of {{total}}",
+			"expandAll": "Expand All",
+			"find": "Find",
+			"matches": "{{count}} found",
+			"matches_plural": "{{count}} found",
+			"next": "Next",
+			"previous": "Previous",
+			"problemOnLine": "Line {{line}}: {{message}}",
+			"problems": {
+				"extraBracket": "This {{detail}} has no opening partner. Remove it, or add the one that should come before it.",
+				"missingSemicolon": "There is no ; at the end of this line, so it and the next one will be ignored.",
+				"other": "{{detail}}.",
+				"unclosedBracket": "This {{detail}} is never closed.",
+				"unclosedComment": "This comment is never closed. Add */ where it should end.",
+				"unclosedQuote": "This text is missing its closing quote.",
+				"unexpected": "“{{detail}}” wasn't expected here. Look just before it for a missing comma, quote or bracket.",
+				"unexpectedEnd": "The code stops before it's finished."
+			},
+			"replace": "Replace",
+			"replaceAll": "Replace All",
+			"replaceWith": "Replace With",
+			"tidyUp": "Tidy Up"
+		},
 		"tagFilter": {
 			"button": "Filter by Tag",
 			"clear": "Show All",

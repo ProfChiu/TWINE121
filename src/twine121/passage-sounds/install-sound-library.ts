@@ -218,6 +218,14 @@ function buildManagedBlock(defines: Record<string, string>): string {
 }
 
 /**
+ * Rewrites a managed block with the current version of the sound library, keeping
+ * the sounds registered in it.
+ */
+export function refreshSoundLibrary(managedBlock: string): string {
+	return buildManagedBlock(extractSoundDefines(managedBlock));
+}
+
+/**
  * Returns a new Story JavaScript string with the sound library present and the
  * given sound registered. Idempotent: the whole managed block is regenerated
  * each call from the merged define set, so re-adding a sound never duplicates
