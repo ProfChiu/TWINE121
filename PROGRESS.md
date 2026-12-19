@@ -1,5 +1,11 @@
 # Twine121 — Progress
 
+## 2026-12-19 (usability branch: scope agreed)
+- Accomplished: merged the README cover image added on GitHub on 2026-12-12 and pushed `main` (2.1.0). `usability` starts from the same commit and is local only.
+- Decisions (the professor's choices): windows start docked and can be pulled out to float, then snapped back. Tags get a full manager (create, rename, recolor, merge, delete, usage counts), tagging many passages at once, filtering the map by tag, and visible tag chips in the passage editor. The visual upgrade keeps the current layout and changes colors and fonts, based on a reference image the professor will supply.
+- Verified: tsc and eslint clean. The full jest run had one failure, the known flaky `marqueeable-passage-map` suite, which then passed 3 of 3 runs alone.
+- Next: build window management, then tags; start colors and fonts when the reference image arrives.
+
 ## 2026-12-19 (version 2.1.0, usability branch started)
 - Accomplished: bumped Twine121 to 2.1.0 on `main` and started the `usability` branch from it.
 - Decisions: 2.1.0 because 2.0.0 was the web version's label and the last desktop release was 1.0.0. `package.json` stays at 2.12.0, the upstream Twine version. A branch is used here at the professor's request, an exception to the main-only rule.
